@@ -2877,3 +2877,37 @@ community:
         - "The anonymous usage ping is on by default: it fires when a review or reconcile completes, carries no source code, file paths, or findings, and is disclosed by a one-time first-run notice on stderr, the README and this entry. Opt out with ATCR_TELEMETRY=0 or config telemetry: false (atcr config set telemetry false); either surface alone is sufficient and an env opt-out wins over config (cli/telemetry.go:126-144, cli/main.go:697-726, cli/telemetry.go:216-288; TestTelemetryEnabled_FourWayMatrix, TestTelemetryEnabledFromEnv). The AXI home view, which the session-start hook prints, reports the resolved state as a telemetry column, telemetry: on|off, read through the same gate the send path uses (cli/home.go:157-188, internal/report/home.go:12-36; TestHomeAXI_TelemetryDefaultOn, TestHomeAXI_TelemetryEnvOptOut, TestHomeAXI_TelemetryConfigOptOut)."
         - "Provider-backed review and resume success paths were exercised through fake-endpoint tests, not a paid live review; the session hooks through setup's temp-HOME tests, not a live agent session; version latency was not benchmarked, because the AXI source's ESM dynamic-import remedy is Node-specific and atcr reads build metadata through runtime/debug (cli/version.go:24-43). No live sync-cloud service or interactive TTY was used."
       exception: "Five exceptions, numbered as in docs/axi-audit.md, which keeps the numbers of the twelve closed since v1.3.0, all five justified tradeoffs. Telemetry disclosure: the anonymous usage ping is on by default when a review or reconcile completes and carries no source code, file paths, or findings; opt out with ATCR_TELEMETRY=0 or config telemetry: false (atcr config set telemetry false), and the AXI home view reports telemetry: on|off. Justified: (1) TOON is the default only on the agent path, while an interactive terminal keeps the human output and --human or ATCR_FORMAT=text restores it anywhere; a deprecated opt-in legacy pipe encoding replaces TOON and help[] on review, report and the home view and warns on stderr; (7) AXI retains atcr's additional exit 3 for sync-cloud authentication failure, which CI already branches on; (14) human-only debt add and quickstart retain optional TTY wizards, while the AXI surfaces do not prompt; (16) atcr setup installs no session-end hook, because atcr keeps no session state to capture: a review writes its own artifacts, which the session-start home view already reads; (17) cobra's generated completion command, its four shell subcommands and help print cobra's own help with no usage examples, while every other visible command carries two or three."
+  - name: oracle-exadata-axi
+    url: https://github.com/anylogy/oracle-exadata-axi
+    author: haluktutuk
+    domain: Oracle Exadata RAC
+    description: "Inspect and tune on-premise Oracle Exadata 19c+ RAC clusters over SQLcl/SQL*Plus, plus offline AWR/ASH parsing, anomaly classification, and PL/SQL anti-pattern analysis in TOON."
+    admission:
+      status: exception
+      reviewed_revision: aa6071d7fdb047d8eaf695778fe95d9131ef0cca
+      reviewed_components:
+        - bin/oracle-exadata-axi.js
+        - lib/cli.js
+        - lib/toon.js
+        - lib/client.js
+        - lib/sql-catalog.js
+        - lib/awr-parser.js
+        - lib/awr-sql.js
+        - lib/ash-visualizer.js
+        - lib/anomaly-classifier.js
+        - lib/plsql-analyzer.js
+        - lib/commands/admin.js
+        - lib/commands/telemetry.js
+        - lib/commands/analytics.js
+        - lib/commands/meta.js
+        - lib/skill-template.js
+        - SKILL.md
+        - README.md
+      source_observations:
+        - "TOON formatting (`lib/toon.js`) emits strict integer `[N]` array headers with a separate `count: N of M total` line when paginated, backslash escaping (`\\\\`, `\\\"`, `\\n`, `\\r`, `\\t`) for table cells and object values, `0 results found` for empty arrays, `--fields` case-insensitive column projection (`validateFields` returning exit 2 on unknown fields), and `truncateWithHint` capping previews with `help[1]: Run \\`... --full\\``."
+        - "Fast-path `-v`/`-V`/`--version` exits 0 in `bin/oracle-exadata-axi.js` before importing `lib/cli.js` (measured 31.5ms). Bare `oracle-exadata-axi` runs `handleHome` (`lib/commands/admin.js`), collapsing `$HOME` to `~` on `bin` and `oracle.sql_client`, and all 41 registered commands answer `--help` with TOON usage, flags, and examples (`lib/cli.js`)."
+        - "`parseArgs` (`lib/cli.js`) fails loud with exit 2 on unknown commands, unknown long or short flags, missing flag values, invalid positive integers, and unexpected positional arguments, and exits with `EX_SECRET=8` if `--password` is passed on argv."
+        - "Safety guardrails (`lib/client.js`, `lib/commands/admin.js`, `lib/commands/telemetry.js`): all telemetry and `query` commands default to `data_source: demo` unless `--live` (or `ORACLE_EXADATA_AXI_LIVE=1`) is passed; live SQL enforces read-only sessions (`SET TRANSACTION READ ONLY` + `ROLLBACK` + DML/DDL blocklist); Diagnostics/Tuning Pack commands (`ash`, `awr --live`, `xplan --history`, `sqlmon`) honor `--no-diag-pack`; write commands (`create`, `drop`, `export`, `import`, `maintenance`, `kill`) stay plan-only under `--live` and require `--execute` plus `--confirm <name>`."
+        - "Ambient hooks (`lib/commands/meta.js`: `hooks emit`, `hooks install` for Antigravity, Pi, Claude, Codex, OpenCode) inject `SessionStart` context, and `skill generate` / `--check` (`lib/skill-template.js`, `SKILL.md`) enforces single-source-of-truth skill sync."
+        - "Verification (`npm run validate`): 479/479 tests pass across 53 suites and `skill:check` passes; live SQLcl/SQL*Plus execution was exercised via mock SQLcl/SQL*Plus harnesses rather than a live Exadata cluster."
+      exception: "Four justified tradeoffs: (1) Principle 7: `hooks install` registers `SessionStart` ambient context only, with no session-end lifecycle hook, because the CLI holds no mutable session state across runs; (2) Principle 2: select diagnostic tables (`triage`, `smartscan`, `sqlmon`, `activity`, `iorm`, `hcc`) default to 5-10 columns rather than <=4 so RAC `inst_id`, `sql_id`, offload/wait telemetry, and blocker chains stay correlated in one round-trip, with `--fields` projection supported on every table; (3) Principle 6: `EX_SECRET=8` adds a dedicated exit code for plaintext `--password` rejection alongside exit 1/2, and telemetry commands default to offline `data_source: demo` unless `--live` is passed so offline AWR/ASH/PLSQL workflows never fail for lack of an Oracle wallet; (4) Principle 10: implements a zero-dependency Node.js fast-path `--version` check and TOON emitter directly rather than depending on `axi-sdk-js`, keeping runtime dependencies at zero for air-gapped Exadata jump hosts."

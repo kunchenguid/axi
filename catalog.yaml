@@ -2132,6 +2132,42 @@ community:
         - "Principle 8: the no-argument path in cli.py renders the live workspace home through axi.py, including backend and credential status, recent transcripts, and session history."
         - "Principle 9: axi.py suggests speaker inspection when a result includes a JSON transcript, remapping when speaker segments exist, and a full listing when the home transcript list is capped."
         - "Principle 10: the home document reports the executable and a description. axi.py and hooks.py supply command help with flags or operations and examples. cli.py answers bare -v, -V, and --version from __init__.py before importing command dependencies."
+  - name: video-walkthrough-axi
+    url: https://github.com/ddbaron/video-walkthrough-axi
+    author: ddbaron
+    domain: Video walkthroughs
+    description: "Turn software recordings into local evidence bundles with timestamped screenshots, transcript previews, and Markdown walkthrough drafts."
+    admission:
+      status: exception
+      reviewed_revision: e4b6ffc102219c015da2f69ba6b99b21d50a21b2
+      reviewed_components:
+        - pyproject.toml
+        - video_walkthrough_axi/cli.py
+        - video_walkthrough_axi/schema.py
+        - video_walkthrough_axi/views.py
+        - video_walkthrough_axi/bundle.py
+        - video_walkthrough_axi/media.py
+        - video_walkthrough_axi/evidence.py
+        - video_walkthrough_axi/hooks.py
+        - README.md
+        - skills/video-walkthrough/SKILL.md
+        - .github/workflows/checks.yml
+        - scripts/sync_skill.py
+        - tests/test_axi.py
+        - tests/test_cli.py
+        - tests/test_skill.py
+      source_observations:
+        - "Principle 1: cli.py encodes evidence, setup results, and handled errors as TOON on stdout. The walkthrough command emits a Markdown draft by design."
+        - "Principle 2: inspect defaults to kind, time, path, and speech, with 20 events per page. Inspect and overview accept --fields, overview makes the frame index opt-in, and contact-sheet uses three fields per sheet (schema.py, views.py, cli.py)."
+        - "Principle 3: views.py caps speech and opt-in OCR previews at 500 characters and includes the original length when truncated. Inspect and overview accept --full, and cli.py adds a full-text command when the selected previews show truncation."
+        - "Principle 4: inspect reports returned and total filtered events alongside the continuation cursor. Overview includes frame, speech, and event counts by default, and prepare reports bundle counts and cache_hit (views.py, bundle.py)."
+        - "Principle 5: home reports total: 0 with an empty bundles list, inspect reports returned: 0 and total: 0 for an empty window, and contact-sheet reports frames: 0 with an empty sheets list (cli.py, views.py)."
+        - "Principle 6: cli.py rejects unknown inputs with command-specific guidance, uses exit 2 for usage errors and exit 1 for handled failures, and does not prompt. Prepare reuses matching verified bundles (bundle.py), and unchanged hook installs return changed: false (hooks.py). media.py wraps subprocess failures in a structured error containing the executable name and only the final stderr line."
+        - "Principle 7: Opt-in project setup installs Claude Code and Codex start/end hooks or an OpenCode context/idle plugin. hooks.py verifies the PATH binary, repairs managed paths, and records the local bundle count for the next session. The packaged on-demand skill documents one-off uvx and pipx commands. scripts/sync_skill.py generates the skill CLI reference from the parser, and tests/test_skill.py checks for drift in CI."
+        - "Principle 8: a bare invocation shows the executable, description, current-directory bundle total and up to ten local bundle paths, plus the last session count when available. --all reveals the rest (cli.py, hooks.py)."
+        - "Principle 9: cli.py suggests prepare or overview from home, overview after prepare, and context-specific follow-ups for evidence views. Inspect builds continuation and full-text commands with the relevant window, filters, and cursor."
+        - "Principle 10: cli.py provides focused per-command flag help and examples, including two usage examples for setup capture. Bare -v, -V, and --version print the version before the parser, TOON encoder, or media modules load."
+      exception: "Principle 1 reserves Markdown stdout for the walkthrough draft, which can be saved directly with its bundle-relative screenshot links."
   - name: terraform-axi
     url: https://github.com/Dematom1/terraform-axi
     author: Dematom1

@@ -2877,3 +2877,30 @@ community:
         - "The anonymous usage ping is on by default: it fires when a review or reconcile completes, carries no source code, file paths, or findings, and is disclosed by a one-time first-run notice on stderr, the README and this entry. Opt out with ATCR_TELEMETRY=0 or config telemetry: false (atcr config set telemetry false); either surface alone is sufficient and an env opt-out wins over config (cli/telemetry.go:126-144, cli/main.go:697-726, cli/telemetry.go:216-288; TestTelemetryEnabled_FourWayMatrix, TestTelemetryEnabledFromEnv). The AXI home view, which the session-start hook prints, reports the resolved state as a telemetry column, telemetry: on|off, read through the same gate the send path uses (cli/home.go:157-188, internal/report/home.go:12-36; TestHomeAXI_TelemetryDefaultOn, TestHomeAXI_TelemetryEnvOptOut, TestHomeAXI_TelemetryConfigOptOut)."
         - "Provider-backed review and resume success paths were exercised through fake-endpoint tests, not a paid live review; the session hooks through setup's temp-HOME tests, not a live agent session; version latency was not benchmarked, because the AXI source's ESM dynamic-import remedy is Node-specific and atcr reads build metadata through runtime/debug (cli/version.go:24-43). No live sync-cloud service or interactive TTY was used."
       exception: "Five exceptions, numbered as in docs/axi-audit.md, which keeps the numbers of the twelve closed since v1.3.0, all five justified tradeoffs. Telemetry disclosure: the anonymous usage ping is on by default when a review or reconcile completes and carries no source code, file paths, or findings; opt out with ATCR_TELEMETRY=0 or config telemetry: false (atcr config set telemetry false), and the AXI home view reports telemetry: on|off. Justified: (1) TOON is the default only on the agent path, while an interactive terminal keeps the human output and --human or ATCR_FORMAT=text restores it anywhere; a deprecated opt-in legacy pipe encoding replaces TOON and help[] on review, report and the home view and warns on stderr; (7) AXI retains atcr's additional exit 3 for sync-cloud authentication failure, which CI already branches on; (14) human-only debt add and quickstart retain optional TTY wizards, while the AXI surfaces do not prompt; (16) atcr setup installs no session-end hook, because atcr keeps no session state to capture: a review writes its own artifacts, which the session-start home view already reads; (17) cobra's generated completion command, its four shell subcommands and help print cobra's own help with no usage examples, while every other visible command carries two or three."
+  - name: keycloak-axi
+    url: https://github.com/lucashalbert/keycloak-axi
+    author: lucashalbert
+    domain: Identity / IAM (Keycloak)
+    description: "Agent-ergonomic CLI for the Keycloak Admin REST API (BSD-3-Clause, npm `keycloak-axi`)."
+    admission:
+      status: exception
+      reviewed_revision: 29e5bd2f9c14d03e73d44aaa6bcec5814221a64e
+      reviewed_components:
+        - bin/keycloak-axi.ts
+        - src/cli.ts
+        - src/run.ts
+        - src/flags.ts
+        - src/schema.ts
+        - src/client.ts
+        - src/output.ts
+        - src/config.ts
+        - src/skill.ts
+        - skills/keycloak-axi/SKILL.md
+        - package.json
+        - .github/workflows/release.yml
+      source_observations:
+        - "At tag v0.1.0, revision 29e5bd2f9c14d03e73d44aaa6bcec5814221a64e, which is the npm keycloak-axi@0.1.0 gitHead, the build, 70 tests (3 live tests skipped) and the skill drift check pass, and all 15 npm tarball files are byte-identical to that build. The npm release carries no provenance attestation."
+        - "Output goes through runAxiCli as TOON (src/cli.ts). List rows default to at most four columns with `--fields` for more, cells are cut at 120 and text at 500 characters with a size note and `--full`, long lists report `count: N of M total`, and empty lists print `0 results` (src/output.ts, src/run.ts)."
+        - "Unknown flags and commands exit 2 with structured errors, and there are no prompts. POST, PUT and DELETE need `--confirm`, `--dry-run` redacts the token and secret-named fields, and a DELETE that returns 404 (other than a missing realm) is an exit-0 no-op, while a POST 409 stays an error. An unknown `--fields` name is not rejected and prints null."
+        - "The bare call prints bin, description and either `server: not configured` with setup help or the realm list. `setup hooks` is opt-in and, in an empty HOME, wrote SessionStart hooks for Claude Code, Codex and OpenCode. Checked against a mock server only, not a live Keycloak."
+      exception: "setup hooks installs a SessionStart hook only, with no session-end capture (principle 7); a repeated create returns the HTTP 409 error rather than a no-op (principle 6)."

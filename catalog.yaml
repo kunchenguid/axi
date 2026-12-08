@@ -2167,7 +2167,7 @@ community:
         - "Principle 8: a bare invocation shows the executable, description, current-directory bundle total and up to ten local bundle paths, plus the last session count when available. --all reveals the rest (cli.py, hooks.py)."
         - "Principle 9: cli.py suggests prepare or overview from home, overview after prepare, and context-specific follow-ups for evidence views. Inspect builds continuation and full-text commands with the relevant window, filters, and cursor."
         - "Principle 10: cli.py provides focused per-command flag help and examples, including two usage examples for setup capture. Bare -v, -V, and --version print the version before the parser, TOON encoder, or media modules load."
-      exception: "Principle 1 reserves Markdown stdout for the walkthrough draft, which can be saved directly with its bundle-relative screenshot links."
+      exception: "Principle 1: the walkthrough command prints a Markdown draft on stdout rather than TOON, by design, so the draft can be saved directly with its bundle-relative screenshot links."
   - name: terraform-axi
     url: https://github.com/Dematom1/terraform-axi
     author: Dematom1

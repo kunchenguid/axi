@@ -2980,7 +2980,7 @@ community:
     url: https://github.com/orubin/playwright-results-axi
     author: orubin
     domain: Test results / Playwright
-    description: "Read Playwright JSON reports and traces: failures grouped by cause, one test's error and attachments, run-to-run diffs, and a trace's failed API calls, with every verdict cross-checked against Playwright's own stats. Ships as a Claude Code plugin too."
+    description: "Read Playwright JSON reports and traces: failures grouped by cause, one test's error and attachments, run-to-run diffs, and a trace's failed API calls. Ships as a Claude Code plugin too."
     admission:
       status: exception
       reviewed_revision: 5fdd7e419ce2a8ac1cada8a4301cd72462e24f8b

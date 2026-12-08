@@ -2139,7 +2139,7 @@ community:
     description: "Turn software recordings into local evidence bundles with timestamped screenshots, transcript previews, and Markdown walkthrough drafts."
     admission:
       status: exception
-      reviewed_revision: e4b6ffc102219c015da2f69ba6b99b21d50a21b2
+      reviewed_revision: bd25c0b4b5f085ee94c64a5ee6fad479dbbc5294
       reviewed_components:
         - pyproject.toml
         - video_walkthrough_axi/cli.py
@@ -2163,7 +2163,7 @@ community:
         - "Principle 4: inspect reports returned and total filtered events alongside the continuation cursor. Overview includes frame, speech, and event counts by default, and prepare reports bundle counts and cache_hit (views.py, bundle.py)."
         - "Principle 5: home reports total: 0 with an empty bundles list, inspect reports returned: 0 and total: 0 for an empty window, and contact-sheet reports frames: 0 with an empty sheets list (cli.py, views.py)."
         - "Principle 6: cli.py rejects unknown inputs with command-specific guidance, uses exit 2 for usage errors and exit 1 for handled failures, and does not prompt. Prepare reuses matching verified bundles (bundle.py), and unchanged hook installs return changed: false (hooks.py). media.py wraps subprocess failures in a structured error containing the executable name and only the final stderr line."
-        - "Principle 7: Opt-in project setup installs Claude Code and Codex start/end hooks or an OpenCode context/idle plugin. hooks.py verifies the PATH binary, repairs managed paths, and records the local bundle count for the next session. The packaged on-demand skill documents one-off uvx and pipx commands. scripts/sync_skill.py generates the skill CLI reference from the parser, and tests/test_skill.py checks for drift in CI."
+        - "Principle 7: Opt-in project setup installs Claude Code and Codex start/end hooks or an OpenCode context/idle plugin. hooks.py verifies the PATH binary, repairs managed paths, and records the local bundle count for the next session. The packaged on-demand skill documents one-off uvx and pipx runs and persistent uv tool or pipx installs from the tagged Git source, without resolving a PyPI project by name. scripts/sync_skill.py generates the skill CLI reference from the parser, and tests/test_skill.py checks for drift in CI."
         - "Principle 8: a bare invocation shows the executable, description, current-directory bundle total and up to ten local bundle paths, plus the last session count when available. --all reveals the rest (cli.py, hooks.py)."
         - "Principle 9: cli.py suggests prepare or overview from home, overview after prepare, and context-specific follow-ups for evidence views. Inspect builds continuation and full-text commands with the relevant window, filters, and cursor."
         - "Principle 10: cli.py provides focused per-command flag help and examples, including two usage examples for setup capture. Bare -v, -V, and --version print the version before the parser, TOON encoder, or media modules load."

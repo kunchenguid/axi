@@ -2940,7 +2940,7 @@ community:
     url: https://github.com/orubin/auth0-axi
     author: orubin
     domain: Identity / Auth0
-    description: "Read an Auth0 tenant as an agent: failed logins grouped by cause with the Action's own reason inline, one login's story with every Action's console lines, callback URLs missing from Allowed Web Origins, and search with per-organization, per-user or per-site counts. Read-only (GET only), personal fields never printed (users as u-<hash>), one request at a time with the token cached. Ships as a Claude Code plugin."
+    description: "Read an Auth0 tenant as an agent: failed logins grouped by cause with the Action's own reason inline, one login's story with every Action's console lines, callback URLs missing from Allowed Web Origins, and search with per-organization, per-user or per-site counts. Read-only, structured personal fields never printed (users as `u-<hash>`), free text pattern-redacted, one request at a time with the token cached. Ships as a Claude Code plugin."
     admission:
       status: exception
       reviewed_revision: 0f3eda58c6bcdc773a1e967cd10567ff4f77dfbd

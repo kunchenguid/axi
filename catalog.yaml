@@ -3043,3 +3043,34 @@ community:
         - "Validator, operator-reported: `npx -y axi-axi@0.1.0 validate \"node dist/bin/gotest-axi.js\" --dir .` at v0.1.1 printed 'summary: 12 pass, 0 fail, 0 warn, 0 skip, 4 advisory (spec axi/1.0-2026-07)'; not run by the reviewer and not verified at the pinned revision."
         - "Not verified: the validator at 311001c or 28e129f; published npm install and npx; the update command (network); Linux and Windows (darwin arm64 only); Go 1.24 (Go 1.25.4 only); agents actually loading the hook (Claude Code, Codex, OpenCode); hook path repair after the binary moves."
       exception: "Justified exceptions: (a) run and vet exit 0 when they report result FAIL or findings (AXI exit-code rule, intent satisfied, result always present, documented). (b) No session-end capture (the saved last run is already the captured state). The never_ran --skip subtest issue that was open at 311001c is fixed at this revision (see the re-pin note)."
+  - name: bark-axi
+    url: https://github.com/ddbaron/bark-axi
+    author: ddbaron
+    domain: Push notifications
+    description: "Send iPhone push notifications through Bark and check server reachability without sending a push."
+    admission:
+      status: admitted
+      reviewed_revision: 810e292c76becf53445e764480f84fd3113c689c
+      reviewed_components:
+        - pyproject.toml
+        - bark_axi/_entry.py
+        - bark_axi/cli.py
+        - bark_axi/commands.py
+        - bark_axi/config.py
+        - bark_axi/contracts.py
+        - bark_axi/hooks.py
+        - bark_axi/output.py
+        - bark_axi/transport.py
+        - README.md
+        - .agents/skills/bark-axi/SKILL.md
+      source_observations:
+        - "Principle 1: cli.py and output.py emit command results, help, and handled errors as TOON on stdout. The version flag prints the version alone."
+        - "Principle 2: send and test return a compact receipt with status, server, encryption state, and applicable metadata, without echoing the notification body or title (commands.py)."
+        - "Principle 3: doctor caps redacted server ping messages at 500 characters, reports the original character count when clipped, and offers --full. Transport caps response reads at 1 MiB (commands.py, transport.py)."
+        - "Principle 4: doctor computes problem_count and reports reachability and config permissions directly; there are no result lists to aggregate client-side (commands.py)."
+        - "Principle 5: home reports a missing device key and whether a config file exists. The hook context reports configured: false, ready: false, and reachability: skipped when no key is present (commands.py, hooks.py)."
+        - "Principle 6: handled errors return structured guidance, with exit 2 for usage and exit 1 for operational failures. Config accepts secrets on stdin, and output.py redacts known secrets (cli.py, contracts.py, commands.py)."
+        - "Principle 7: opt-in setup installs Claude Code and Codex session-start hooks or an OpenCode plugin. Hook context reports configuration and a bounded server ping without sending a push. The README pins both binary install paths and the optional skill install to v0.1.2 (hooks.py, README.md)."
+        - "Principle 8: a bare invocation shows the executable, purpose, and current local configuration summary without making a network request (commands.py)."
+        - "Principle 9: home changes its next-step commands based on configuration, and doctor suggests configuration repair, an online check, or an explicit end-to-end test as appropriate (commands.py)."
+        - "Principle 10: cli.py provides root and command-specific help with examples. The entry point handles the standalone version flags before importing the main CLI (_entry.py)."

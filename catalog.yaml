@@ -2936,3 +2936,43 @@ community:
         - "Unknown flags and commands exit 2 with structured errors, and there are no prompts. POST, PUT and DELETE need `--confirm`, `--dry-run` redacts the token and secret-named fields, and a DELETE that returns 404 (other than a missing realm) is an exit-0 no-op, while a POST 409 stays an error. An unknown `--fields` name is not rejected and prints null."
         - "The bare call prints bin, description and either `server: not configured` with setup help or the realm list. `setup hooks` is opt-in and, in an empty HOME, wrote SessionStart hooks for Claude Code, Codex and OpenCode. Checked against a mock server only, not a live Keycloak."
       exception: "setup hooks installs a SessionStart hook only, with no session-end capture (principle 7); a repeated create returns the HTTP 409 error rather than a no-op (principle 6)."
+  - name: auth0-axi
+    url: https://github.com/orubin/auth0-axi
+    author: orubin
+    domain: Identity / Auth0
+    description: "Read an Auth0 tenant as an agent: failed logins grouped by cause with the Action's own reason inline, one login's story with every Action's console lines, callback URLs missing from Allowed Web Origins, and search with per-organization, per-user or per-site counts. Read-only, structured personal fields never printed (users as `u-<hash>`), free text pattern-redacted, one request at a time with the token cached. Ships as a Claude Code plugin."
+    admission:
+      status: exception
+      reviewed_revision: 0f3eda58c6bcdc773a1e967cd10567ff4f77dfbd
+      reviewed_components:
+        - "src/auth0.ts"
+        - "src/commands.ts"
+        - "src/events.ts"
+        - "src/redact.ts"
+        - "src/time.ts"
+        - "src/args.ts"
+        - "src/cli.ts"
+        - "src/skill.ts"
+        - "src/util.ts"
+        - "src/version.ts"
+        - "src/bin/auth0-axi.ts"
+        - "test/cli.test.ts"
+        - "test/events.test.ts"
+        - "test/fake/server.mjs"
+        - "scripts/build-plugin.mjs"
+        - "bench/run.mjs"
+        - "package.json"
+        - ".claude-plugin/plugin.json"
+        - "README.md"
+        - "AGENTS.md"
+        - "skills/auth0-axi/SKILL.md"
+        - "plugin/auth0-axi.mjs"
+      source_observations:
+        - "Principles 1-5: output is TOON-style via axi-sdk-js runAxiCli (src/cli.ts), observed on every run. failures keeps eight default columns (src/commands.ts failures()), above the 3-4 guidance. search --count-by returns a two-column table plus a count line. Truncation: cause at 160, action at 300, login text at 400, console lines at 300, each with total character count and --full (src/util.ts, src/commands.ts). Count lines carry totals; origins separates web-origin gaps from callback sites not allowed. Empty results are explicit."
+        - "Principle 6: errors go to stdout with code and help; exit 1 for runtime errors, 2 for usage (src/args.ts). Unknown --type codes and unknown --count-by keys are refused before any request (src/commands.ts search()); observed zero requests for an unknown key. Auth0 400 messages pass through redactText (src/auth0.ts)."
+        - "Principles 7-10: no session hook (plugin has no hooks; README states the choice); a generated SKILL.md is checked by npm run check (src/skill.ts). Home view shows live 24-hour counts. Truncated lists give a complete command from again() (src/commands.ts); quotes, dollar signs, backticks and spaces round-trip as single words under sh. Search help documents --count-by with examples (src/cli.ts). Per-command --help and the fast path in src/bin/auth0-axi.ts are present; the version speed test was not inspected in detail."
+        - "Read-only, privacy and token: every request is GET except the token POST (src/auth0.ts). AUTH0_AXI_BASE_URL is accepted only as a loopback http URL (src/auth0.ts testBase()). --count-by user prints u-<hash> with distinct counts; other keys come from allowlisted fields (src/commands.ts COUNT_KEYS). Free text is pattern-redacted only; names in free text are printed, and README discloses the list limit. The cache file is re-locked to 0600 on read when group or other bits are set (src/auth0.ts readCached()); not re-run for this revision."
+        - "Paging, grouping, Action reasons, origins, time: paging is page-based, stops on a short page, reports PARTIAL at 1000 (exactly 1000 also reports PARTIAL). Action runs are read for every failure type that carries executions, up to 10 lookups; lookups past the budget are labeled with the count not read. Reason selection (src/events.ts actionReason()): an Action's own error wins; otherwise the last deciding line, with the last failure line before it as cause. Negated phrases are removed per decision word (NEGATED, withoutNegated), and retry lines are skipped. Observed at a3df0ce, which this revision changes only by version: 'Access denied: user not blocked by policy, MFA missing' reports the denial; 'Denied: not blocked by MFA, no deny rule matched' reports the denial with 'lookup failed, not retried after 500' as cause; 'access not denied but token expired' is not a decision. origins --client filters errors by application. until alone reaches back from --until. Time is UTC."
+        - "What was checked by running: npm ci and npm run check pass at this revision (52 tests in two files). The built CLI ran against the repo's fake tenant on 127.0.0.1 and against synthetic variants covering the negation and retry cases above, Action runs on wrong-password and cross-origin failures, Action reasons on budget overflow, and an unknown --count-by key, at a3df0ce. No real tenant, user config or auth0 CLI was used. The diff from a3df0ce to this revision changes only the version string in package.json, .claude-plugin/plugin.json, src/version.ts, the --version test and the rebuilt bundle, and removes \"private\": true from package.json; no source behavior changed."
+        - "Not verified: live Auth0 behavior (Lucene parsing of --q forms, rate-limit header units, paging stability while logs arrive, 403 and 400 wording, the 1000-result cap); the negation heuristic on phrasings not tested (for example 'no access denied'), where a real denial could be dropped; CI across Node 20, 22, 24 and macOS and Windows beyond the local run; publication of the package to a registry (the removal of \"private\": true was not checked against a registry); bench/run.mjs (needs a live tenant, not run); the README benchmark figures (42 runs on a real tenant), which could not be checked; the version speed test."
+      exception: "Justified: no session hook, a documented choice, with a generated skill as the discovery path. failures keeps eight default columns that carry next-step fields. Free-text redaction is a pattern list and does not cover names or locations; README and help state the allowlist and the list limit. The unsalted user hash is documented. UTC times without per-row zones and the exactly-1000 PARTIAL are minor. The reason selection is a documented heuristic; its negation handling is untested beyond the cases above. No open class (i) defect was confirmed at this revision."

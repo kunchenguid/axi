@@ -3166,3 +3166,29 @@ community:
         - "Session hooks are opt-in, installed only by `setup hooks` for Claude Code, Codex, and OpenCode through the SDK; it re-reads the installed hook status and fails when nothing was written, and refuses to run from the npx cache (src/cli.ts setupHooks). With no config the no-argument call prints bin, description, `server: not configured`, and setup hints with exit 0; with a server and credentials it lists projects (src/run.ts homeCommand). Every command has `--help`, endpoint help is generated from the spec, and `--version` uses the fast path in bin/kargo-axi.ts."
         - "What was run: on Node 24, npm ci and npm test passed (30 tests, 5 opt-in live tests skipped), the built `dist/` was identical to the one in the npm tarball, and `npx -y kargo-axi --help` worked. The CLI built from the preceding revision 8bbe32ae was run with no config: the home view, `--version`, `ls --grep` with and without matches, an unknown flag, a write without `--confirm`, a `--dry-run`, endpoint `--help`, and `setup hooks` into an empty HOME behaved as described above. No run against a real Kargo server was part of this review."
       exception: "There is no session-end capture (principle 7); only a session-start hook is installed."
+  - name: aw-axi
+    url: https://github.com/SueBwj/aw-axi
+    author: SueBwj
+    domain: Time tracking
+    description: "Manage local ActivityWatch timers, report task totals and uncategorized time, inspect category rules, and view a read-only terminal dashboard."
+    admission:
+      status: exception
+      reviewed_revision: 22d810393854f48644df8589cc549a59ca3249a5
+      reviewed_components:
+        - package.json
+        - bin/aw-axi.js
+        - src/cli.js
+        - src/args.js
+        - src/options.js
+        - src/client.js
+        - src/lock.js
+        - src/timer.js
+        - src/totals.js
+        - src/version.js
+      source_observations:
+        - "At revision 22d810393854f48644df8589cc549a59ca3249a5 (package.json activitywatch-axi 0.1.0, private, bin aw-axi), cloned and run on Node 24 after npm ci, with a temp HOME. There is no published package; the pinned source is the artifact."
+        - "src/cli.js uses axi-sdk-js runAxiCli with TOON output on stdout. No arguments printed bin, description, server not-configured, running_count unknown and next-step help, exit 0. -v printed 0.1.0. An unknown command and an unknown flag exited 2 with VALIDATION_ERROR (the flag error listed the valid flags); an unreachable server exited 1 with DISCONNECTED and said nothing was queued. Per-command --help prints usage, flags and defaults (src/cli.js HELP)."
+        - "src/options.js and src/cli.js: every server command requires --base-url (or AWAXI_BASE_URL); there is no default port, so no command reaches a server by surprise. Writes (timer start/stop/switch, rules apply, views add-stopwatch) additionally require --state or --backup, take a private lock (src/lock.js, mode 0700 state dir) and do not resend a write whose response was lost."
+        - "Against a mock ActivityWatch server (empty bucket list), timer status printed running: 0 running timers, totals --label printed explicit zero totals, the range and automatic_activity: excluded, and the bare home query issued only GET /api/0/buckets/. No hooks, telemetry or background process: src/cli.js states the build does not self-update or install session hooks, and the update command exits UNSUPPORTED."
+        - "Not verified: a real ActivityWatch server, any write path beyond the code read, rules.js and native-rules.js edits, and the --tui dashboard."
+      exception: "Principle 7: there is no setup hooks command or session-start integration, and the tool is not published to a package registry; it is run from the pinned clone with node bin/aw-axi.js."

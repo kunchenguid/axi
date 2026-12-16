@@ -36,11 +36,11 @@ See the [no-mistakes quick start](https://kunchenguid.github.io/no-mistakes/star
 ## Adding your AXI to the catalog
 
 The catalog has one source of truth: [`catalog.yaml`](catalog.yaml).
-The tables in README.md and on [axi.md](https://axi.md) are generated from it.
+The tables in the English and translated READMEs and on [axi.md](https://axi.md) are generated from it. The translated READMEs use the canonical English tables from `catalog.yaml` and `principles.yaml`.
 
 1. Add one entry for your AXI to the `community` list in `catalog.yaml`.
-2. Run `pnpm run docs:gen` to regenerate README.md and docs/index.html.
-3. Commit all three files and open your PR through the workflow above.
+2. Run `pnpm run docs:gen` to regenerate the READMEs and `docs/index.html`.
+3. Commit the source and all regenerated files and open your PR through the workflow above.
 
 Do not hand-edit the generated table regions (marked with `generated:...` comments); the `docs-check` CI job fails on drift.
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Renders catalog.yaml and principles.yaml into the marked regions of
-// README.md and docs/index.html, then verifies the AXI skill and the site's
+// the READMEs and docs/index.html, then verifies the AXI skill and the site's
 // per-principle prose still carry the canonical principle titles.
 //
 //   node scripts/generate-docs.mjs          # rewrite the generated regions
 //   node scripts/generate-docs.mjs --check  # exit 1 if committed files drift
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
@@ -249,12 +249,20 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // --- main -------------------------------------------------------------------
 
 async function main() {
+  const readmeRegions = {
+    principles: mdPrinciplesTable(),
+    "catalog-official": mdCatalogTable(catalog.official, false),
+    "catalog-community": mdCatalogTable(catalog.community, true),
+  };
+  const localizedReadmes = readdirSync(root)
+    .filter((file) => /^README\.[a-z]{2}(?:-[A-Za-z]{2,4})?\.md$/.test(file))
+    .sort();
   const results = [
-    await renderFile("README.md", {
-      principles: mdPrinciplesTable(),
-      "catalog-official": mdCatalogTable(catalog.official, false),
-      "catalog-community": mdCatalogTable(catalog.community, true),
-    }),
+    ...(await Promise.all(
+      ["README.md", ...localizedReadmes].map((file) =>
+        renderFile(file, readmeRegions),
+      ),
+    )),
     await renderFile("docs/index.html", {
       principles: htmlPrinciplesList(),
       "catalog-official": htmlCatalogRows(catalog.official, false),

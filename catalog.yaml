@@ -3387,3 +3387,13 @@ community:
         - "Principles 7-10: bare expo-axi (src/commands/home.ts) prints a content-first, exit-0 live overview of local Expo/EAS project metadata and best-effort EAS status. src/commands/setup.ts installs and removes project-scoped SessionStart hooks for Claude Code, Codex, and OpenCode via axi-sdk-js 0.1.14 with preview-before-write, idempotent no-ops, user-hook preservation, and preflight refusal on malformed JSON or $HOME targets (verified live in a temp HOME). skills/expo-axi/SKILL.md is a generated discovery stub (verified via check:skill) directing agents to npx -y expo-axi."
         - "Safety and secrets: src/runner.ts invokes expo, eas, and expo-doctor via execFile with argument arrays (no shell), CI=1, EXPO_NO_TELEMETRY=1, NO_COLOR=1, allowlisted override binary basenames, and HTTPS allowlist host validation for build log downloads. Every mutating command previews without --confirm (src/write.ts) and honors EXPO_AXI_READ_ONLY=1 (observed READ_ONLY exit 1 on prebuild). env list outputs whitelisted metadata only, env set requires --value-stdin or --value-file, and config redacts secret-looking keys even with --full. self-update only queries npm and never auto-installs."
         - "Not verified: live execution against real expo/expo-doctor/eas binaries or an authenticated EAS Cloud account, native iOS/Android prebuild execution, and Windows .cmd shim path resolution."
+  - name: jest-axi
+    url: https://github.com/orubin/jest-axi
+    author: orubin
+    domain: JavaScript testing / Jest
+    description: "Run Jest and get back only what failed: failures grouped by cause with file:line, suites that failed to run with their first error, why tests were skipped (including the env var a conditional skip helper waits for, followed through one import or require), and the least-covered files. Saves the run so later commands read it without running again. Ships as a Claude Code plugin."
+  - name: do-apps-axi
+    url: https://github.com/orubin/do-apps-axi
+    author: orubin
+    domain: DigitalOcean App Platform
+    description: "Read DigitalOcean App Platform apps as an agent: every app with its newest deploy and health check, why a deploy failed (the failing step, its reason and the end of its log), recent deploys, and run-log errors grouped by kind with counts. Read-only, personal data and secrets in logs redacted. Ships as a Claude Code plugin."

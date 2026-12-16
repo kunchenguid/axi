@@ -23,6 +23,10 @@ const BENCH_ROOT = resolve(import.meta.dirname, "..");
 const RESULTS_DIR = join(BENCH_ROOT, "results");
 const REPO_URL = "https://github.com/openclaw/openclaw.git";
 
+export function redactSecret(text: string, secret: string | undefined): string {
+  return secret ? text.split(secret).join("[REDACTED]") : text;
+}
+
 export function runOne(
   spec: RunSpec,
   condition: ConditionDef,
@@ -180,13 +184,14 @@ function runAgent(
     // Handle MCP condition for claude: create mcp-config file
     const mcpArgs: string[] = [];
     if (condition.id === "mcp-with-toolsearch" || condition.id === "mcp-no-toolsearch") {
-      const ghToken = process.env.GH_TOKEN;
+      // Claude expands ${GH_TOKEN} from its environment when it loads the
+      // config, so the token itself never lands in the artifact folder.
       const mcpConfig = {
         mcpServers: {
           github: {
             type: "http",
             url: "https://api.githubcopilot.com/mcp/",
-            headers: { Authorization: `Bearer ${ghToken}` },
+            headers: { Authorization: "Bearer ${GH_TOKEN}" },
           },
         },
       };
@@ -248,7 +253,10 @@ function runAgent(
     const execErr = err as { stdout?: string; stderr?: string };
     agentOutput = execErr.stdout ?? "";
     const stderr = execErr.stderr ?? "";
-    writeFileSync(join(artifactDir, "stderr.txt"), stderr);
+    writeFileSync(join(artifactDir, "stderr.txt"), redactSecret(stderr, process.env.GH_TOKEN));
   }
+  // The agent shell holds GH_TOKEN, so anything it printed is scrubbed before
+  // the transcript is saved or sent to the judge model.
+  agentOutput = redactSecret(agentOutput, process.env.GH_TOKEN);
   return { agentOutput, wallClockSeconds: (Date.now() - startTime) / 1000 };
 }

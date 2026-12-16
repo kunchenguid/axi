@@ -8,66 +8,50 @@
 
 <h3 align="center">10 design principles for building agent-ergonomic apps.</h3>
 
+<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+
 <p align="center">
-  <img src="docs/axi-splash.png" alt="AXI — Let's build apps agents love." width="800">
+  <img src="docs/axi-splash.png" alt="AXI — Let's build apps agents love." width="640">
 </p>
 
-AI agents interact with external services through two dominant paradigms today: **CLIs** which were originally built for humans, and structured tool protocols like **MCP**. Both impose significant overhead.
+Give your agent tools built for agents. It finishes more tasks, in less time, for less money than with MCP or an ordinary CLI.
 
-AXI is a **new paradigm** - agent-native CLI tools built from **10 design principles** that treat token budget as a first-class constraint.
+| Tool (Claude Sonnet 4.6) | Workload         | Success  | Average cost | Average time |
+| ------------------------ | ---------------- | -------- | ------------ | ------------ |
+| **gh-axi**               | 17 GitHub tasks  | **100%** | **$0.050**   | **15.7s**    |
+| gh (CLI)                 | 17 GitHub tasks  | 86%      | $0.054       | 17.4s        |
+| GitHub MCP               | 17 GitHub tasks  | 87%      | $0.148       | 34.2s        |
+| **chrome-devtools-axi**  | 14 browser tasks | **100%** | **$0.074**   | **21.5s**    |
+| chrome-devtools-mcp      | 14 browser tasks | 99%      | $0.101       | 26.0s        |
 
-## Results
+Tools ran the same tasks within each workload, not across workloads.
 
-### Browser Benchmark
+915 runs: [GitHub study](bench-github/published-results/STUDY.md), [browser study](bench-browser/published-results/report.md). [All conditions](#benchmarks)
 
-Evaluated across 490 runs (14 tasks × 7 conditions × 5 repeats) using Claude Sonnet 4.6:
-
-| Condition                      | Success  | Avg Cost   | Avg Duration | Avg Turns |
-| ------------------------------ | -------- | ---------- | ------------ | --------- |
-| **chrome-devtools-axi**        | **100%** | **$0.074** | **21.5s**    | **4.5**   |
-| dev-browser                    | 99%      | $0.078     | 28.6s        | 4.9       |
-| agent-browser                  | 99%      | $0.088     | 24.6s        | 4.8       |
-| chrome-devtools-mcp-compressed | 100%     | $0.091     | 29.7s        | 7.6       |
-| chrome-devtools-mcp-search     | 99%      | $0.096     | 29.4s        | 7.5       |
-| chrome-devtools-mcp            | 99%      | $0.101     | 26.0s        | 6.2       |
-| chrome-devtools-mcp-code       | 100%     | $0.120     | 36.2s        | 6.4       |
-
-### GitHub Benchmark
-
-Evaluated across 425 runs (17 tasks × 5 conditions × 5 repeats) using Claude Sonnet 4.6:
-
-| Condition               | Success  | Avg Cost   | Avg Duration | Avg Turns |
-| ----------------------- | -------- | ---------- | ------------ | --------- |
-| **gh-axi**              | **100%** | **$0.050** | **15.7s**    | **3**     |
-| gh (CLI)                | 86%      | $0.054     | 17.4s        | 3         |
-| GitHub MCP              | 87%      | $0.148     | 34.2s        | 6         |
-| GitHub MCP + ToolSearch | 82%      | $0.147     | 41.1s        | 8         |
-| MCP + Code Mode         | 84%      | $0.101     | 43.4s        | 7         |
-
-Claude Sonnet 4.6 is the model the published runs used, not a limit of the
-harness. Both benchmarks take `--model`, which is passed straight through to
-the agent CLI, so any Claude model works - for example
-`--model claude-opus-4-6`. Results for other models are simply not published
-here, and they may respond differently to output format.
-
-## Quick Start
-
-Reference AXI implementations:
-
-- [`gh-axi`](https://github.com/kunchenguid/gh-axi) — GitHub operations
-- [`chrome-devtools-axi`](https://github.com/kunchenguid/chrome-devtools-axi) — Browser automation
-
-See the full [AXI Catalog](#axi-catalog) below for all official and community AXIs.
+## Use one
 
 ```sh
-npm install -g gh-axi
-npm install -g chrome-devtools-axi
+npm install -g gh-axi chrome-devtools-axi
 ```
 
-Add to your `CLAUDE.md` or `AGENTS.md`:
+Then add one line to your `CLAUDE.md` or `AGENTS.md`:
 
-```
+```text
 Use `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation.
+```
+
+Any agent that can run a command can use one; there is no server to set up. [More AXIs](#axi-catalog)
+
+## Build one
+
+```sh
+npx skills add kunchenguid/axi
+```
+
+Then ask your agent:
+
+```text
+Use the axi skill to build a CLI for <your service> that agents can use.
 ```
 
 ## The 10 Principles
@@ -110,6 +94,9 @@ Reference implementations maintained by the AXI project, validating the principl
 | [`quota-axi`](https://github.com/kunchenguid/quota-axi)                     | Quota / usage      | Reports local Claude, Codex, Cursor, Copilot, and Grok quota/usage windows for routing-aware agents - data-only and local-first.  |
 
 <!-- generated:catalog-official:end -->
+
+<details>
+<summary><strong>Community AXIs</strong></summary>
 
 ### Community
 
@@ -262,70 +249,63 @@ AXIs built and maintained by the community:
 
 Built an AXI? Follow the [contributor workflow](CONTRIBUTING.md) to add it to this list.
 
-## Build Your Own AXI
+</details>
 
-Install the AXI skill to get the design guidelines and scaffolding for building an AXI-compliant CLI:
+## Benchmarks
 
-```sh
-npx skills add kunchenguid/axi
-```
-
-This installs the [AXI skill](.agents/skills/axi/SKILL.md) - a detailed guide with examples for each principle that your coding agent can reference while building.
-For your own AXI, expose an explicit setup command for session hooks as the primary integration, then ship an installable Agent Skill as a lower-overhead secondary path.
-Users only need one path, but hooks and skills complement each other when both are available.
-
-## Development
+<details>
+<summary><strong>Every condition, and how to run them yourself</strong></summary>
 
 ### Browser Benchmark
 
-The browser benchmark harness lives in `bench-browser/`. It compares browser automation tools across 16 browsing tasks.
+Evaluated across 490 runs (14 tasks × 7 conditions × 5 repeats) using Claude Sonnet 4.6:
 
-```sh
-pnpm install
-
-# Run a single condition × task
-pnpm --dir bench-browser run bench -- run --condition chrome-devtools-axi --task read_static_page
-
-# Run the full matrix
-pnpm --dir bench-browser run bench -- matrix --repeat 5
-
-# Generate summary report
-pnpm --dir bench-browser run bench -- report
-
-# Render the social video
-pnpm --dir bench-browser run render:social
-```
-
-The HyperFrames composition for the social asset lives in `bench-browser/social/`. Edit `social/index.html` for the animation and render `docs/social/rendered/race.mp4` with `pnpm --dir bench-browser run render:social`.
-
-Published results (490 runs): [`bench-browser/published-results/report.md`](bench-browser/published-results/report.md)
+| Condition                      | Success  | Avg Cost   | Avg Duration | Avg Turns |
+| ------------------------------ | -------- | ---------- | ------------ | --------- |
+| **chrome-devtools-axi**        | **100%** | **$0.074** | **21.5s**    | **4.5**   |
+| dev-browser                    | 99%      | $0.078     | 28.6s        | 4.9       |
+| agent-browser                  | 99%      | $0.088     | 24.6s        | 4.8       |
+| chrome-devtools-mcp-compressed | 100%     | $0.091     | 29.7s        | 7.6       |
+| chrome-devtools-mcp-search     | 99%      | $0.096     | 29.4s        | 7.5       |
+| chrome-devtools-mcp            | 99%      | $0.101     | 26.0s        | 6.2       |
+| chrome-devtools-mcp-code       | 100%     | $0.120     | 36.2s        | 6.4       |
 
 ### GitHub Benchmark
 
-The GitHub benchmark harness lives in `bench-github/`. It runs agent tasks across different interface conditions and grades results with an LLM judge.
+Evaluated across 425 runs (17 tasks × 5 conditions × 5 repeats) using Claude Sonnet 4.6:
 
-```sh
-pnpm install
+| Condition               | Success  | Avg Cost   | Avg Duration | Avg Turns |
+| ----------------------- | -------- | ---------- | ------------ | --------- |
+| **gh-axi**              | **100%** | **$0.050** | **15.7s**    | **3**     |
+| gh (CLI)                | 86%      | $0.054     | 17.4s        | 3         |
+| GitHub MCP              | 87%      | $0.148     | 34.2s        | 6         |
+| GitHub MCP + ToolSearch | 82%      | $0.147     | 41.1s        | 8         |
+| MCP + Code Mode         | 84%      | $0.101     | 43.4s        | 7         |
 
-# Run a single condition × task
-pnpm --dir bench-github run bench -- run --condition axi --task merged_pr_ci_audit --repeat 5 --agent claude
+Claude Sonnet 4.6 is the model the published runs used, not a limit of the
+harness. Both benchmarks take `--model`, which is passed straight through to
+the agent CLI, so any Claude model works - for example
+`--model claude-opus-4-6`. Results for other models are simply not published
+here, and they may respond differently to output format.
 
-# Run the full matrix
-pnpm --dir bench-github run bench -- matrix --repeat 5 --agent claude
+### Run them
 
-# Generate summary report
-pnpm --dir bench-github run bench -- report
-```
+[Browser benchmark](bench-browser/README.md) · [GitHub benchmark](bench-github/README.md)
 
-Published results (425 runs): [`bench-github/published-results/STUDY.md`](bench-github/published-results/STUDY.md)
+</details>
 
 ## Contributing
 
-Contributions targeting `main` must be submitted through the [contributor workflow](CONTRIBUTING.md), which uses `no-mistakes` and guards release-please-generated files from hand edits.
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the workflow and how to add your AXI to the catalog.
 
-## Links
+[AXI reference](docs/readme-reference.md): design context, reference implementations and guidance for building your own AXI.
 
-- [Website](https://axi.md)
-- [AXI Skill definition](.agents/skills/axi/SKILL.md)
-- [Browser benchmark study](bench-browser/published-results/STUDY.md)
-- [GitHub benchmark study](bench-github/published-results/STUDY.md)
+## Star history
+
+<a href="https://www.star-history.com/?repos=kunchenguid%2Faxi&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=kunchenguid/axi&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=kunchenguid/axi&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=kunchenguid/axi&type=date&legend=top-left" />
+ </picture>
+</a>

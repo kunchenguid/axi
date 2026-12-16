@@ -7,6 +7,7 @@ on:
       - catalog.yaml
       - principles.yaml
       - README.md
+      - README.*.md
       - docs/index.html
       - .agents/skills/axi/SKILL.md
       - scripts/**
@@ -20,6 +21,7 @@ on:
       - catalog.yaml
       - principles.yaml
       - README.md
+      - README.*.md
       - docs/index.html
       - .agents/skills/axi/SKILL.md
       - scripts/**

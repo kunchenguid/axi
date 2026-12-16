@@ -16,13 +16,15 @@
 
 Give your agent tools built for agents. It finishes more tasks, in less time, for less money than with MCP or an ordinary CLI.
 
-| The same tasks with Claude Sonnet 4.6 | Success  | Average cost | Average time |
-| ------------------------------------- | -------- | ------------ | ------------ |
-| **gh-axi**                            | **100%** | **$0.050**   | **15.7s**    |
-| gh (CLI)                              | 86%      | $0.054       | 17.4s        |
-| GitHub MCP                            | 87%      | $0.148       | 34.2s        |
-| **chrome-devtools-axi**               | **100%** | **$0.074**   | **21.5s**    |
-| chrome-devtools-mcp                   | 99%      | $0.101       | 26.0s        |
+| Tool (Claude Sonnet 4.6) | Workload         | Success  | Average cost | Average time |
+| ------------------------ | ---------------- | -------- | ------------ | ------------ |
+| **gh-axi**               | 17 GitHub tasks  | **100%** | **$0.050**   | **15.7s**    |
+| gh (CLI)                 | 17 GitHub tasks  | 86%      | $0.054       | 17.4s        |
+| GitHub MCP               | 17 GitHub tasks  | 87%      | $0.148       | 34.2s        |
+| **chrome-devtools-axi**  | 14 browser tasks | **100%** | **$0.074**   | **21.5s**    |
+| chrome-devtools-mcp      | 14 browser tasks | 99%      | $0.101       | 26.0s        |
+
+Tools ran the same tasks within each workload, not across workloads.
 
 915 runs: [GitHub study](bench-github/published-results/STUDY.md), [browser study](bench-browser/published-results/report.md). [All conditions](#benchmarks)
 

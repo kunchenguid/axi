@@ -16,13 +16,15 @@
 
 Dê ao seu agente ferramentas feitas para agentes. Ele conclui mais tarefas, em menos tempo e por um custo menor do que com MCP ou uma CLI comum.
 
-| As mesmas tarefas com Claude Sonnet 4.6 | Sucesso  | Custo médio | Tempo médio |
-| --------------------------------------- | -------- | ----------- | ----------- |
-| **gh-axi**                              | **100%** | **$0.050**  | **15.7s**   |
-| gh (CLI)                                | 86%      | $0.054      | 17.4s       |
-| GitHub MCP                              | 87%      | $0.148      | 34.2s       |
-| **chrome-devtools-axi**                 | **100%** | **$0.074**  | **21.5s**   |
-| chrome-devtools-mcp                     | 99%      | $0.101      | 26.0s       |
+| Ferramenta (Claude Sonnet 4.6) | Grupo de tarefas        | Sucesso  | Custo médio | Tempo médio |
+| ------------------------------ | ----------------------- | -------- | ----------- | ----------- |
+| **gh-axi**                     | 17 tarefas de GitHub    | **100%** | **$0.050**  | **15.7s**   |
+| gh (CLI)                       | 17 tarefas de GitHub    | 86%      | $0.054      | 17.4s       |
+| GitHub MCP                     | 17 tarefas de GitHub    | 87%      | $0.148      | 34.2s       |
+| **chrome-devtools-axi**        | 14 tarefas de navegador | **100%** | **$0.074**  | **21.5s**   |
+| chrome-devtools-mcp            | 14 tarefas de navegador | 99%      | $0.101      | 26.0s       |
+
+As ferramentas executaram as mesmas tarefas dentro de cada grupo, mas os grupos tinham tarefas diferentes.
 
 915 execuções: [Estudo do GitHub](bench-github/published-results/STUDY.md) · [Estudo de navegadores](bench-browser/published-results/report.md) · [Todas as condições](#benchmarks)
 

@@ -16,13 +16,15 @@
 
 Hãy đưa cho tác tử của bạn công cụ được thiết kế cho tác tử. Nó sẽ hoàn thành nhiều việc hơn, nhanh hơn và với chi phí thấp hơn so với khi dùng MCP hoặc CLI thông thường.
 
-| Cùng tác vụ với Claude Sonnet 4.6 | Tỷ lệ thành công | Chi phí trung bình | Thời gian trung bình |
-| --------------------------------- | ---------------- | ------------------ | -------------------- |
-| **gh-axi**                        | **100%**         | **$0.050**         | **15.7s**            |
-| gh (CLI)                          | 86%              | $0.054             | 17.4s                |
-| GitHub MCP                        | 87%              | $0.148             | 34.2s                |
-| **chrome-devtools-axi**           | **100%**         | **$0.074**         | **21.5s**            |
-| chrome-devtools-mcp               | 99%              | $0.101             | 26.0s                |
+| Công cụ (Claude Sonnet 4.6) | Nhóm tác vụ           | Tỷ lệ thành công | Chi phí trung bình | Thời gian trung bình |
+| --------------------------- | --------------------- | ---------------- | ------------------ | -------------------- |
+| **gh-axi**                  | 17 tác vụ GitHub      | **100%**         | **$0.050**         | **15.7s**            |
+| gh (CLI)                    | 17 tác vụ GitHub      | 86%              | $0.054             | 17.4s                |
+| GitHub MCP                  | 17 tác vụ GitHub      | 87%              | $0.148             | 34.2s                |
+| **chrome-devtools-axi**     | 14 tác vụ trình duyệt | **100%**         | **$0.074**         | **21.5s**            |
+| chrome-devtools-mcp         | 14 tác vụ trình duyệt | 99%              | $0.101             | 26.0s                |
+
+Các công cụ chạy cùng tác vụ trong từng nhóm, nhưng các nhóm dùng những tác vụ khác nhau.
 
 915 lượt chạy: [Nghiên cứu GitHub](bench-github/published-results/STUDY.md) · [Nghiên cứu trình duyệt](bench-browser/published-results/report.md) · [Tất cả điều kiện](#b%C3%A0i-%C4%91o-hi%E1%BB%87u-n%C4%83ng)
 

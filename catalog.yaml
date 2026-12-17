@@ -3344,3 +3344,8 @@ community:
         - "Principles 1-6: TOON by default with --format json; --version printed 1.0.2 and --help exited 0; unknown command and unknown flag exited 2 with VALIDATION_ERROR on stdout and recovery help; transcript view/search truncate with truncated: true and rerun argv. On headless Linux without Secret Service D-Bus, bare xyz-axi returns CREDENTIAL_UNREADABLE (exit 1), which README.md now documents."
         - "Principles 7-10 and security: core modules (network.rs, credentials.rs, coordination.rs, hooks.rs, ambient.rs) are unchanged from v1.0.1 - fixed egress to api.xiaoyuzhoufm.com / web-api.xiaoyuzhoufm.com with no proxy/redirects/env override, OS credential store + 0700/0600 coordination files, no telemetry or self-update, and opt-in summary mode (--mode summary + consent record). rust/xyz-axi/src/hook_files.rs was updated so setup hooks uninstall removes ~/.codex/hooks.json when removing the managed hook leaves an empty SessionStart list while preserving unrelated hooks and extra top-level keys (verified live in an isolated temp HOME)."
         - "Not verified: signed-in behavior against the live Xiaoyuzhou service, QR login, macOS/Windows credential stores, and reproducible-build verification that the published release binaries were built from this source."
+  - name: expo-axi
+    url: https://github.com/ca669/expo-axi
+    author: ca669
+    domain: Expo & EAS
+    description: "Expo app config, expo-doctor, SDK dependency checks, prebuild, EAS builds and log error extraction, OTA updates, channels, branches, store submissions, and metadata-only env variables; writes preview until `--confirm`."

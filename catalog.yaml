@@ -3349,3 +3349,41 @@ community:
     author: ca669
     domain: Expo & EAS
     description: "Expo app config, expo-doctor, SDK dependency checks, prebuild, EAS builds and log error extraction, OTA updates, channels, branches, store submissions, and metadata-only env variables; writes preview until `--confirm`."
+    admission:
+      status: admitted
+      reviewed_revision: f7a7fae7500d67868adae87b7b32d7c6d4e1410e
+      reviewed_components:
+        - bin/expo-axi.ts
+        - src/version.ts
+        - src/cli.ts
+        - src/args.ts
+        - src/errors.ts
+        - src/render.ts
+        - src/runner.ts
+        - src/write.ts
+        - src/project.ts
+        - src/skill.ts
+        - src/commands/home.ts
+        - src/commands/config.ts
+        - src/commands/doctor.ts
+        - src/commands/deps.ts
+        - src/commands/prebuild.ts
+        - src/commands/build.ts
+        - src/commands/update.ts
+        - src/commands/channel.ts
+        - src/commands/branch.ts
+        - src/commands/submit.ts
+        - src/commands/env.ts
+        - src/commands/auth.ts
+        - src/commands/setup.ts
+        - src/commands/self-update.ts
+        - scripts/build-skill.mjs
+        - skills/expo-axi/SKILL.md
+        - package.json
+        - README.md
+      source_observations:
+        - "Tag v0.1.1 peels to commit f7a7fae7500d67868adae87b7b32d7c6d4e1410e (published on npm as expo-axi@0.1.1 with provenance, bin expo-axi). Cloned at v0.1.1; npm ci and npm run check passed (format:check, lint --max-warnings 0, typecheck, build, 36/36 tests, check:skill)."
+        - "Principles 1-6: bin/expo-axi.ts uses axi-sdk-js/fast-path with leaf src/version.ts (0.1.1); src/cli.ts emits TOON via @toon-format/toon with global --json decoding. List commands emit compact 3-5 field default rows with validated --fields, --full escape hatches, truncation with character counts, pre-computed status tallies/counts, definitive 0 empty states, and shell-quoted next-step help. src/args.ts strictly validates declared flags and refuses unknown, duplicate, and unsafe flags (--value, --token, --yes, --non-interactive) with VALIDATION_ERROR (exit 2); runtime errors emit structured TOON on stdout (exit 1)."
+        - "Principles 7-10: bare expo-axi (src/commands/home.ts) prints a content-first, exit-0 live overview of local Expo/EAS project metadata and best-effort EAS status. src/commands/setup.ts installs and removes project-scoped SessionStart hooks for Claude Code, Codex, and OpenCode via axi-sdk-js 0.1.14 with preview-before-write, idempotent no-ops, user-hook preservation, and preflight refusal on malformed JSON or $HOME targets (verified live in a temp HOME). skills/expo-axi/SKILL.md is a generated discovery stub (verified via check:skill) directing agents to npx -y expo-axi."
+        - "Safety and secrets: src/runner.ts invokes expo, eas, and expo-doctor via execFile with argument arrays (no shell), CI=1, EXPO_NO_TELEMETRY=1, NO_COLOR=1, allowlisted override binary basenames, and HTTPS allowlist host validation for build log downloads. Every mutating command previews without --confirm (src/write.ts) and honors EXPO_AXI_READ_ONLY=1 (observed READ_ONLY exit 1 on prebuild). env list outputs whitelisted metadata only, env set requires --value-stdin or --value-file, and config redacts secret-looking keys even with --full. self-update only queries npm and never auto-installs."
+        - "Not verified: live execution against real expo/expo-doctor/eas binaries or an authenticated EAS Cloud account, native iOS/Android prebuild execution, and Windows .cmd shim path resolution."

@@ -3320,3 +3320,27 @@ community:
     author: SueBwj
     domain: Podcasts / Xiaoyuzhou
     description: "Browse Xiaoyuzhou podcast updates and recommendations, review listening history and stats, search transcripts, manage the playback queue and progress, and opt in to live session summaries."
+    admission:
+      status: admitted
+      reviewed_revision: 553a2bbfb9caa59039bdab8e22f7f64b5d8d64f9
+      reviewed_components:
+        - rust/xyz-axi/Cargo.toml
+        - rust/xyz-axi/src/network.rs
+        - rust/xyz-axi/src/credentials.rs
+        - rust/xyz-axi/src/coordination.rs
+        - rust/xyz-axi/src/hooks.rs
+        - rust/xyz-axi/src/hook_files.rs
+        - rust/xyz-axi/src/hook_files_tests.rs
+        - rust/xyz-axi/src/ambient.rs
+        - rust/xyz-axi/tests/hooks_cli.rs
+        - skills/xiaoyuzhou/scripts/run.mjs
+        - skills/xiaoyuzhou/SKILL.md
+        - scripts/package_skill.mjs
+        - scripts/skill.py
+        - README.md
+      source_observations:
+        - "Tag v1.0.2 peels to commit 553a2bbfb9caa59039bdab8e22f7f64b5d8d64f9 (Cargo.toml 1.0.2). Cloned at v1.0.2; cargo build --locked and cargo test --locked passed with 0 failures (145 unit tests, 1 ignored; 24 integration tests across cli, hooks_cli, pending_entry, transcript_cli)."
+        - "Delta from v1.0.1 (67df64f): skills/xiaoyuzhou/scripts/run.mjs now pins v1.0.2, matching the published GitHub release v1.0.2 assets (xyz-axi-darwin-arm64, xyz-axi-linux-x64, xyz-axi-win32-x64.exe) and their SHA-256 checksums. scripts/package_skill.mjs enforces that the checked-in launcher pin matches the built CLI --version and ships run.mjs verbatim."
+        - "Principles 1-6: TOON by default with --format json; --version printed 1.0.2 and --help exited 0; unknown command and unknown flag exited 2 with VALIDATION_ERROR on stdout and recovery help; transcript view/search truncate with truncated: true and rerun argv. On headless Linux without Secret Service D-Bus, bare xyz-axi returns CREDENTIAL_UNREADABLE (exit 1), which README.md now documents."
+        - "Principles 7-10 and security: core modules (network.rs, credentials.rs, coordination.rs, hooks.rs, ambient.rs) are unchanged from v1.0.1 - fixed egress to api.xiaoyuzhoufm.com / web-api.xiaoyuzhoufm.com with no proxy/redirects/env override, OS credential store + 0700/0600 coordination files, no telemetry or self-update, and opt-in summary mode (--mode summary + consent record). rust/xyz-axi/src/hook_files.rs was updated so setup hooks uninstall removes ~/.codex/hooks.json when removing the managed hook leaves an empty SessionStart list while preserving unrelated hooks and extra top-level keys (verified live in an isolated temp HOME)."
+        - "Not verified: signed-in behavior against the live Xiaoyuzhou service, QR login, macOS/Windows credential stores, and reproducible-build verification that the published release binaries were built from this source."

@@ -3344,3 +3344,39 @@ community:
         - "Principles 1-6: TOON by default with --format json; --version printed 1.0.2 and --help exited 0; unknown command and unknown flag exited 2 with VALIDATION_ERROR on stdout and recovery help; transcript view/search truncate with truncated: true and rerun argv. On headless Linux without Secret Service D-Bus, bare xyz-axi returns CREDENTIAL_UNREADABLE (exit 1), which README.md now documents."
         - "Principles 7-10 and security: core modules (network.rs, credentials.rs, coordination.rs, hooks.rs, ambient.rs) are unchanged from v1.0.1 - fixed egress to api.xiaoyuzhoufm.com / web-api.xiaoyuzhoufm.com with no proxy/redirects/env override, OS credential store + 0700/0600 coordination files, no telemetry or self-update, and opt-in summary mode (--mode summary + consent record). rust/xyz-axi/src/hook_files.rs was updated so setup hooks uninstall removes ~/.codex/hooks.json when removing the managed hook leaves an empty SessionStart list while preserving unrelated hooks and extra top-level keys (verified live in an isolated temp HOME)."
         - "Not verified: signed-in behavior against the live Xiaoyuzhou service, QR login, macOS/Windows credential stores, and reproducible-build verification that the published release binaries were built from this source."
+  - name: jest-axi
+    url: https://github.com/orubin/jest-axi
+    author: orubin
+    domain: JavaScript testing / Jest
+    description: "Run Jest and get failures grouped by cause with file:line, suites that failed to run, why tests were skipped, and the least-covered files. Ships as a Claude Code plugin."
+    admission:
+      status: exception
+      reviewed_revision: f0292e88a939159e094cf7d13cceae0f1d03fdbb
+      reviewed_components:
+        - package.json
+        - src/bin/jest-axi.ts
+        - src/cli.ts
+        - src/commands.ts
+        - src/args.ts
+        - src/report.ts
+        - src/skipped.ts
+        - src/skill.ts
+        - skills/jest-axi/SKILL.md
+        - hooks/hooks.json
+        - .claude-plugin/plugin.json
+        - plugin/jest-axi.mjs
+        - README.md
+      source_observations:
+        - "Tag v0.1.1 is an annotated tag whose peeled commit is f0292e88a939159e094cf7d13cceae0f1d03fdbb (package.json jest-axi 0.1.1, bin jest-axi). The npm registry returns 404 for jest-axi, so the pinned source is the artifact. Cloned, npm ci and npm run check passed on Node 22 (36 vitest tests; SKILL.md and plugin/jest-axi.mjs reported up to date), and the CLI and the plugin bundle were run with a temp HOME against a local Jest 29.7.0 sample project."
+        - "Delta from 58e8af6 (the revision of the first review): src/skill.ts, skills/jest-axi/SKILL.md and README.md no longer tell the reader to run npx -y jest-axi; the skill says to call node \"${CLAUDE_PLUGIN_ROOT}/plugin/jest-axi.mjs\" or jest-axi after npm link from a clone, and that it is not on npm, so never run it with npx. src/cli.ts registers its own update command, so the axi-sdk-js built-in update (which installs the package by name from npm) is not used: update, update --check and update --help printed that 0.1.1 is not published to npm and how to update a clone, exit 0, from both dist and the plugin bundle. No file in the repository contains npx -y jest-axi except a test assertion."
+        - "Principles 1-5: output is TOON on stdout. run on the sample project (1 passing, 3 failing, skipped, todo, conditional skip, a suite with a missing module and one with a syntax error) printed result FAIL, totals, both suites that failed to run, and each failure with file:line, exit 0. A project with no test files printed result: NO TESTS, 0 test files under . match <pattern>, and a help line, exit 0 (it was RUN_ERROR at 58e8af6). A passing project printed result PASS and 0 failed tests. Long suite errors are cut with the total character count."
+        - "Principle 6: an unknown command and an unknown flag exit 2 with VALIDATION_ERROR (the flag error lists the valid flags); a path that matches no test file exits 1 with NOT_FOUND; --bail exits 1 with RUN_ERROR and a rerun hint; a missing --input file exits 1 with NOT_FOUND. run exits 0 when tests fail, and the top-level help documents that 0 means the command ran and result carries FAIL."
+        - "Principles 7-10: there is no setup hooks command. hooks/hooks.json is a Claude Code plugin SessionStart hook that only echoes one static line naming the plugin CLI path; it reads no files and makes no network call. The bare command prints bin, description, project and last run (or none yet) with next steps. Per-command --help exists for the commands; --version printed 0.1.1."
+        - "Files and secrets: the saved run is written to a temp file with mode 0600 and renamed, in a cache folder created 0700 (~/.cache/jest-axi or JEST_AXI_CACHE); observed 0700 folder and 0600 file, also under umask 000. A cache folder that already exists keeps its old mode, but the file stays 0600. jest-axi runs the project's Jest through npx --no-install jest (or JEST_AXI_JEST). No telemetry or other network code was found in src/."
+        - "Not verified: Jest versions other than 29.7.0, Windows, the Claude Code plugin loader, and skip reasons per test (skipped still reports reasons per file, grouped)."
+      exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle. run exits 0 when tests fail, which the help documents (result: FAIL)."
+  - name: do-apps-axi
+    url: https://github.com/orubin/do-apps-axi
+    author: orubin
+    domain: DigitalOcean App Platform
+    description: "Read DigitalOcean App Platform apps: why a deploy failed, recent deploys, health, and run-log errors grouped by kind, read-only with common personal-data and secret patterns redacted. Ships as a Claude Code plugin."

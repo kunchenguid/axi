@@ -3447,3 +3447,38 @@ community:
         - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
         - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
       exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."
+  - name: tts-axi
+    url: https://github.com/ddbaron/tts-axi
+    author: ddbaron
+    domain: Text-to-speech
+    description: "Speak text aloud or write audio files through any OpenAI-compatible /v1/audio/speech server, with microphone courtesy and opt-in session readiness hooks."
+    admission:
+      status: admitted
+      reviewed_revision: 3134184fb841cdb8ded2c64d80355a51d474af15
+      reviewed_components:
+        - pyproject.toml
+        - tts_axi/_entry.py
+        - tts_axi/_version.py
+        - tts_axi/cli.py
+        - tts_axi/commands.py
+        - tts_axi/config.py
+        - tts_axi/contracts.py
+        - tts_axi/coreaudio.py
+        - tts_axi/hooks.py
+        - tts_axi/mic.py
+        - tts_axi/output.py
+        - tts_axi/player.py
+        - tts_axi/transport.py
+        - README.md
+        - .agents/skills/tts-axi/SKILL.md
+      source_observations:
+        - "Principle 1: cli.py and output.py encode command results, help, and handled errors as TOON on stdout with secret redaction. Standalone version flags print the version alone (_entry.py, cli.py, output.py)."
+        - "Principle 2: say returns a compact receipt (ok, mode, endpoint, model, voice, format, chars, bytes, ttfa_ms, total_ms, and applicable player/output or mic-courtesy fields) without echoing the spoken text. context emits a 7-field readiness block (commands.py, hooks.py)."
+        - "Principle 3: transport.py caps server error-body reads at MAX_ERROR_BODY_BYTES (4096 bytes) and extracts concise messages rather than dumping raw server payloads; there are no long-form text views or list endpoints (transport.py, contracts.py)."
+        - "Principle 4: doctor computes problem_count and reports problems, detected players, mic courtesy support, and server_reachable directly; say computes chars, bytes, ttfa_ms, and total_ms inline (commands.py, transport.py)."
+        - "Principle 5: home reports ready: false and endpoint: null when unconfigured; context reports configured: false, ready: false, and reachability: skipped; doctor reports problem_count: 0 with an empty problems list when healthy (commands.py, hooks.py)."
+        - "Principle 6: cli.py rejects unknown commands, unknown or repeated flags, extra positionals, and invalid config flag values before network or playback work, exiting 2 for usage errors and 1 for operational failures, all as structured TOON on stdout with corrective help and no interactive prompts. config --api-key-stdin writes 0600 config in a 0700 directory, output.py redacts known secrets, OPENAI_API_KEY is only sent to api.openai.com, and setup hooks is idempotent (cli.py, config.py, output.py, hooks.py)."
+        - "Principle 7: opt-in setup hooks installs, repairs, inspects (--status), previews (--dry-run), and removes (--uninstall) Claude Code and Codex SessionStart hooks or an OpenCode managed plugin without touching unmanaged files. context checks local readiness and probes endpoint reachability within a 2-second budget without synthesizing audio. README.md documents PyPI installs (tts-axi 0.1.2) and pins both the GitHub install and optional skill install to v0.1.2 (hooks.py, README.md, .agents/skills/tts-axi/SKILL.md)."
+        - "Principle 8: bare tts-axi shows bin, description, ready state, endpoint, voice, model, api_key_configured, detected players, config_path, and next-step help without making a network request (commands.py)."
+        - "Principle 9: home adapts its next-step commands to configuration state, doctor suggests permission repair, endpoint/key configuration, or a smoke-test say, and setup hooks suggests --status and context (commands.py, hooks.py)."
+        - "Principle 10: home prints the executable path and a one-sentence description, cli.py provides root and subcommand --help with flags, defaults, and examples, and _entry.py answers bare -v, -V, and --version from _version.py before importing toon_format or the main CLI (_entry.py, _version.py, cli.py, commands.py)."

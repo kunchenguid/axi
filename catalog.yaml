@@ -3423,3 +3423,27 @@ community:
     author: orubin
     domain: DigitalOcean App Platform
     description: "Read DigitalOcean App Platform apps: why a deploy failed, recent deploys, health, and run-log errors grouped by kind, read-only with common personal-data and secret patterns redacted. Ships as a Claude Code plugin."
+    admission:
+      status: exception
+      reviewed_revision: f69e1c441bc1d2a8590f7a2639c67d58b715e48c
+      reviewed_components:
+        - package.json
+        - src/bin/do-apps-axi.ts
+        - src/cli.ts
+        - src/commands.ts
+        - src/api.ts
+        - src/logs.ts
+        - src/redact.ts
+        - src/skill.ts
+        - skills/do-apps-axi/SKILL.md
+        - hooks/hooks.json
+        - .claude-plugin/plugin.json
+        - plugin/do-apps-axi.mjs
+        - README.md
+      source_observations:
+        - "Tag v0.1.2 is an annotated tag whose peeled commit is f69e1c441bc1d2a8590f7a2639c67d58b715e48c (package.json do-apps-axi 0.1.2, bin do-apps-axi). The npm registry returns 404 for do-apps-axi, so the pinned source is the artifact. Cloned, npm ci and npm run check passed on Node 22 (79 vitest tests; skills/do-apps-axi/SKILL.md and plugin/do-apps-axi.mjs up to date)."
+        - "Delta from v0.1.1 (35f9d35): src/redact.ts matches quoted secret values to their closing quote character (so apostrophes inside double quotes do not end redaction), adds an unclosed-quote rule when capLine cuts inside a quoted secret, drops any trailing non-space word when no space is near the 4,000-char limit, and appends the (line cut, N chars) note after redaction. An independent 2,397-case boundary sweep across 15 secret types and 3 filler types produced 0 leaks; end-to-end logs --full against a local fake server with a 5,020-char quoted secret across the cut produced 0 leaks from both dist and plugin/do-apps-axi.mjs; 50k-char adversarial inputs ran in < 1 ms."
+        - "Read-only API and secrets: src/api.ts and src/commands.ts issue only GET requests (no POST/PUT/PATCH/DELETE), send DIGITALOCEAN_TOKEN/DIGITALOCEAN_ACCESS_TOKEN only to the API base URL (https: or localhost http:), fetch signed log URLs and health checks without the token, and contain no telemetry. README.md and src/redact.ts explicitly qualify redaction as pattern-based and incomplete (known regex limits remain, such as escaped quotes inside JSON strings)."
+        - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
+        - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
+      exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."

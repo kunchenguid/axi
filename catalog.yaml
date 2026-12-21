@@ -3447,3 +3447,35 @@ community:
         - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
         - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
       exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."
+  - name: bearings-axi
+    url: https://github.com/ddbaron/bearings-axi
+    author: ddbaron
+    domain: Agent fleet / Kanban
+    description: "Terminal Kanban TUI and AXI CLI for Firstmate homes - reads fleet state read-only into a 4-column board (Captain's Call, Underway, Charted Next, Recently Landed), inspects tasks, and submits captain decisions."
+    admission:
+      status: admitted
+      reviewed_revision: 09f5500e6cb63b28ae53db18f96d6da0ee183ff3
+      reviewed_components:
+        - bearings_axi/_entry.py
+        - bearings_axi/_version.py
+        - bearings_axi/cli.py
+        - bearings_axi/specs.py
+        - bearings_axi/commands.py
+        - bearings_axi/contracts.py
+        - bearings_axi/output.py
+        - bearings_axi/board.py
+        - bearings_axi/context.py
+        - bearings_axi/setup.py
+        - bearings_axi/firstmate.py
+        - bearings_axi/paths.py
+        - scripts/check_skill_drift.py
+        - .agents/skills/bearings-axi/SKILL.md
+        - pyproject.toml
+        - README.md
+        - LICENSE
+      source_observations:
+        - "Tag v0.1.1 peels to commit 09f5500e6cb63b28ae53db18f96d6da0ee183ff3 (published on PyPI as bearings-axi==0.1.1, MIT LICENSE). Cloned at v0.1.1; ruff check ., scripts/check_line_counts.py, scripts/check_skill_drift.py, and pytest -q (117/117 tests) all passed."
+        - "Principles 1-5: bearings_axi/output.py encodes all command results and handled errors via toon_format.encode on stdout with --json on board. board (bearings_axi/board.py), projects, and recurring (bearings_axi/commands.py) emit compact 3-4 field default rows with validated --fields projection (bearings_axi/specs.py). show truncates bodies at 1500 chars with body_truncated: true, body_total_chars, and a --full help hint carrying forward --home/--fm-root; context caps Captain's Call rows at 5 and summaries at 120 chars; scout/recurring reports cap at 262144 bytes. Pre-computed aggregates include counts and omitted_count (board), project_count and per-project status breakdowns (projects), job_count (recurring), and ok/problem_count (doctor). Empty states are explicit (captains_call_status, zero counts, explicit status notices on 0 projects/recurring jobs, and configured: false when FM_HOME is unset)."
+        - "Principle 6: Exit codes are 0 (success/idempotent no-op), 1 (operational failure), and 2 (usage error). bearings_axi/cli.py strictly rejects unknown commands, unknown flags, repeated flags/options, missing values, and unknown --fields with exit 2 and valid flags/usage inline on stdout (observed live). bearings_axi/firstmate.py submit_answer treats verified skipped: responses as idempotent exit-0 no-ops and refuses invalid task IDs, empty/oversized answers, and out-of-bounds report paths."
+        - "Principles 7-10: bearings_axi/_entry.py answers bare --version/-v/-V with bare 0.1.1 from leaf _version.py before importing toon_format, textual, or cli (observed live). Bare piped bearings-axi calls cmd_home() (content-first live board, or calm exit-0 unconfigured view with bin and description when FM_HOME is unset) while TTY launches the Textual TUI. All 10 subcommands in bearings_axi/specs.py provide uniform Usage, description, and 3 Examples, and responses emit contextual help[] carrying forward scope flags (--home/--fm-root/--project). bearings_axi/setup.py provides opt-in setup hooks (--project/--user, --status, --uninstall, --dry-run) for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs, project symlinks, unmanaged OpenCode files, and concurrent modifications (verified live in an isolated temp HOME). bearings_axi/context.py is read-only, directory-aware, bounded to a 3s timeout, and always exits 0. README.md and .agents/skills/bearings-axi/SKILL.md pin all PyPI, GitHub, uvx, and skills installs to 0.1.1/v0.1.1, enforced by scripts/check_skill_drift.py."
+        - "Not verified: interactive Textual TUI rendering on a live TTY and live execution against a running Firstmate home."

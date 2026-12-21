@@ -3456,6 +3456,9 @@ community:
       status: admitted
       reviewed_revision: 09f5500e6cb63b28ae53db18f96d6da0ee183ff3
       reviewed_components:
+        - pyproject.toml
+        - README.md
+        - .agents/skills/bearings-axi/SKILL.md
         - bearings_axi/_entry.py
         - bearings_axi/_version.py
         - bearings_axi/cli.py
@@ -3463,19 +3466,12 @@ community:
         - bearings_axi/commands.py
         - bearings_axi/contracts.py
         - bearings_axi/output.py
-        - bearings_axi/board.py
         - bearings_axi/context.py
         - bearings_axi/setup.py
         - bearings_axi/firstmate.py
         - bearings_axi/paths.py
-        - scripts/check_skill_drift.py
-        - .agents/skills/bearings-axi/SKILL.md
-        - pyproject.toml
-        - README.md
-        - LICENSE
       source_observations:
-        - "Tag v0.1.1 peels to commit 09f5500e6cb63b28ae53db18f96d6da0ee183ff3 (published on PyPI as bearings-axi==0.1.1, MIT LICENSE). Cloned at v0.1.1; ruff check ., scripts/check_line_counts.py, scripts/check_skill_drift.py, and pytest -q (117/117 tests) all passed."
-        - "Principles 1-5: bearings_axi/output.py encodes all command results and handled errors via toon_format.encode on stdout with --json on board. board (bearings_axi/board.py), projects, and recurring (bearings_axi/commands.py) emit compact 3-4 field default rows with validated --fields projection (bearings_axi/specs.py). show truncates bodies at 1500 chars with body_truncated: true, body_total_chars, and a --full help hint carrying forward --home/--fm-root; context caps Captain's Call rows at 5 and summaries at 120 chars; scout/recurring reports cap at 262144 bytes. Pre-computed aggregates include counts and omitted_count (board), project_count and per-project status breakdowns (projects), job_count (recurring), and ok/problem_count (doctor). Empty states are explicit (captains_call_status, zero counts, explicit status notices on 0 projects/recurring jobs, and configured: false when FM_HOME is unset)."
-        - "Principle 6: Exit codes are 0 (success/idempotent no-op), 1 (operational failure), and 2 (usage error). bearings_axi/cli.py strictly rejects unknown commands, unknown flags, repeated flags/options, missing values, and unknown --fields with exit 2 and valid flags/usage inline on stdout (observed live). bearings_axi/firstmate.py submit_answer treats verified skipped: responses as idempotent exit-0 no-ops and refuses invalid task IDs, empty/oversized answers, and out-of-bounds report paths."
-        - "Principles 7-10: bearings_axi/_entry.py answers bare --version/-v/-V with bare 0.1.1 from leaf _version.py before importing toon_format, textual, or cli (observed live). Bare piped bearings-axi calls cmd_home() (content-first live board, or calm exit-0 unconfigured view with bin and description when FM_HOME is unset) while TTY launches the Textual TUI. All 10 subcommands in bearings_axi/specs.py provide uniform Usage, description, and 3 Examples, and responses emit contextual help[] carrying forward scope flags (--home/--fm-root/--project). bearings_axi/setup.py provides opt-in setup hooks (--project/--user, --status, --uninstall, --dry-run) for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs, project symlinks, unmanaged OpenCode files, and concurrent modifications (verified live in an isolated temp HOME). bearings_axi/context.py is read-only, directory-aware, bounded to a 3s timeout, and always exits 0. README.md and .agents/skills/bearings-axi/SKILL.md pin all PyPI, GitHub, uvx, and skills installs to 0.1.1/v0.1.1, enforced by scripts/check_skill_drift.py."
+        - "Annotated tag v0.1.1 peels to commit 09f5500e6cb63b28ae53db18f96d6da0ee183ff3 (published on PyPI as bearings-axi 0.1.1, MIT license, script bearings-axi = bearings_axi._entry:main). Cloned at v0.1.1; ruff check ., scripts/check_line_counts.py (0 errors), scripts/check_skill_drift.py, and pytest -q (117/117 passed in a persistent venv) all passed."
+        - "Principles 1-6: bearings_axi/_entry.py answers bare --version/-v/-V from _version.py (0.1.1) before importing toon_format, textual, or cli (observed live). output.py encodes all command results and errors as TOON on stdout (with --json on board). specs.py defines compact default fields and validated --fields projection; contracts.py bounds show bodies (1500 chars), reports (262144 bytes), and decisions (8192 bytes). cli.py strictly rejects unknown options with exit 2 and inline valid flags/usage (observed live on board --bogus-flag). firstmate.py routes reads and writes exclusively through Firstmate scripts with process-group cleanup and idempotent skipped handling."
+        - "Principles 7-10: bare piped bearings-axi with FM_HOME unset prints compact TOON with bin, description, configured: false, status, and help[3] with exit 0 (observed live); TTY launches Textual TUI. setup.py provides opt-in session-start hooks for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs. context.py is read-only and bounded to a 3s timeout. README.md and .agents/skills/bearings-axi/SKILL.md pin installs to 0.1.1/v0.1.1 (verified by check_skill_drift.py)."
         - "Not verified: interactive Textual TUI rendering on a live TTY and live execution against a running Firstmate home."

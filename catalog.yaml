@@ -3475,3 +3475,9 @@ community:
         - "Principles 1-6: bearings_axi/_entry.py answers bare --version/-v/-V from _version.py (0.1.1) before importing toon_format, textual, or cli (observed live). output.py encodes all command results and errors as TOON on stdout (with --json on board). specs.py defines compact default fields and validated --fields projection; contracts.py bounds show bodies (1500 chars), reports (262144 bytes), and decisions (8192 bytes). cli.py strictly rejects unknown options with exit 2 and inline valid flags/usage (observed live on board --bogus-flag). firstmate.py routes reads and writes exclusively through Firstmate scripts with process-group cleanup and idempotent skipped handling."
         - "Principles 7-10: bare piped bearings-axi with FM_HOME unset prints compact TOON with bin, description, configured: false, status, and help[3] with exit 0 (observed live); TTY launches Textual TUI. setup.py provides opt-in session-start hooks for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs. context.py is read-only and bounded to a 3s timeout. README.md and .agents/skills/bearings-axi/SKILL.md pin installs to 0.1.1/v0.1.1 (verified by check_skill_drift.py)."
         - "Not verified: interactive Textual TUI rendering on a live TTY and live execution against a running Firstmate home."
+
+  - name: ff-axi
+    url: https://github.com/MadalinST/ff-axi
+    author: MadalinST
+    domain: Quant finance
+    description: "Analyze Fama-French factors - performance, regressions, GRS and spanning tests, volatility timing - and check a published paper's numbers cell by cell, with compact TOON output."

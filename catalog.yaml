@@ -3447,3 +3447,8 @@ community:
         - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
         - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
       exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."
+  - name: youtube-axi
+    url: https://github.com/Alberto-Codes/youtube-axi
+    author: Alberto-Codes
+    domain: YouTube
+    description: "Search captions, read transcripts and comments, and inspect timestamped storyboards and full-size frames with compact TOON output."

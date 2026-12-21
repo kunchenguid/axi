@@ -3387,3 +3387,63 @@ community:
         - "Principles 7-10: bare expo-axi (src/commands/home.ts) prints a content-first, exit-0 live overview of local Expo/EAS project metadata and best-effort EAS status. src/commands/setup.ts installs and removes project-scoped SessionStart hooks for Claude Code, Codex, and OpenCode via axi-sdk-js 0.1.14 with preview-before-write, idempotent no-ops, user-hook preservation, and preflight refusal on malformed JSON or $HOME targets (verified live in a temp HOME). skills/expo-axi/SKILL.md is a generated discovery stub (verified via check:skill) directing agents to npx -y expo-axi."
         - "Safety and secrets: src/runner.ts invokes expo, eas, and expo-doctor via execFile with argument arrays (no shell), CI=1, EXPO_NO_TELEMETRY=1, NO_COLOR=1, allowlisted override binary basenames, and HTTPS allowlist host validation for build log downloads. Every mutating command previews without --confirm (src/write.ts) and honors EXPO_AXI_READ_ONLY=1 (observed READ_ONLY exit 1 on prebuild). env list outputs whitelisted metadata only, env set requires --value-stdin or --value-file, and config redacts secret-looking keys even with --full. self-update only queries npm and never auto-installs."
         - "Not verified: live execution against real expo/expo-doctor/eas binaries or an authenticated EAS Cloud account, native iOS/Android prebuild execution, and Windows .cmd shim path resolution."
+  - name: jest-axi
+    url: https://github.com/orubin/jest-axi
+    author: orubin
+    domain: JavaScript testing / Jest
+    description: "Run Jest and get failures grouped by cause with file:line, suites that failed to run, why tests were skipped, and the least-covered files. Ships as a Claude Code plugin."
+    admission:
+      status: exception
+      reviewed_revision: f0292e88a939159e094cf7d13cceae0f1d03fdbb
+      reviewed_components:
+        - package.json
+        - src/bin/jest-axi.ts
+        - src/cli.ts
+        - src/commands.ts
+        - src/args.ts
+        - src/report.ts
+        - src/skipped.ts
+        - src/skill.ts
+        - skills/jest-axi/SKILL.md
+        - hooks/hooks.json
+        - .claude-plugin/plugin.json
+        - plugin/jest-axi.mjs
+        - README.md
+      source_observations:
+        - "Tag v0.1.1 is an annotated tag whose peeled commit is f0292e88a939159e094cf7d13cceae0f1d03fdbb (package.json jest-axi 0.1.1, bin jest-axi). The npm registry returns 404 for jest-axi, so the pinned source is the artifact. Cloned, npm ci and npm run check passed on Node 22 (36 vitest tests; SKILL.md and plugin/jest-axi.mjs reported up to date), and the CLI and the plugin bundle were run with a temp HOME against a local Jest 29.7.0 sample project."
+        - "Delta from 58e8af6 (the revision of the first review): src/skill.ts, skills/jest-axi/SKILL.md and README.md no longer tell the reader to run npx -y jest-axi; the skill says to call node \"${CLAUDE_PLUGIN_ROOT}/plugin/jest-axi.mjs\" or jest-axi after npm link from a clone, and that it is not on npm, so never run it with npx. src/cli.ts registers its own update command, so the axi-sdk-js built-in update (which installs the package by name from npm) is not used: update, update --check and update --help printed that 0.1.1 is not published to npm and how to update a clone, exit 0, from both dist and the plugin bundle. No file in the repository contains npx -y jest-axi except a test assertion."
+        - "Principles 1-5: output is TOON on stdout. run on the sample project (1 passing, 3 failing, skipped, todo, conditional skip, a suite with a missing module and one with a syntax error) printed result FAIL, totals, both suites that failed to run, and each failure with file:line, exit 0. A project with no test files printed result: NO TESTS, 0 test files under . match <pattern>, and a help line, exit 0 (it was RUN_ERROR at 58e8af6). A passing project printed result PASS and 0 failed tests. Long suite errors are cut with the total character count."
+        - "Principle 6: an unknown command and an unknown flag exit 2 with VALIDATION_ERROR (the flag error lists the valid flags); a path that matches no test file exits 1 with NOT_FOUND; --bail exits 1 with RUN_ERROR and a rerun hint; a missing --input file exits 1 with NOT_FOUND. run exits 0 when tests fail, and the top-level help documents that 0 means the command ran and result carries FAIL."
+        - "Principles 7-10: there is no setup hooks command. hooks/hooks.json is a Claude Code plugin SessionStart hook that only echoes one static line naming the plugin CLI path; it reads no files and makes no network call. The bare command prints bin, description, project and last run (or none yet) with next steps. Per-command --help exists for the commands; --version printed 0.1.1."
+        - "Files and secrets: the saved run is written to a temp file with mode 0600 and renamed, in a cache folder created 0700 (~/.cache/jest-axi or JEST_AXI_CACHE); observed 0700 folder and 0600 file, also under umask 000. A cache folder that already exists keeps its old mode, but the file stays 0600. jest-axi runs the project's Jest through npx --no-install jest (or JEST_AXI_JEST). No telemetry or other network code was found in src/."
+        - "Not verified: Jest versions other than 29.7.0, Windows, the Claude Code plugin loader, and skip reasons per test (skipped still reports reasons per file, grouped)."
+      exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle. run exits 0 when tests fail, which the help documents (result: FAIL)."
+  - name: do-apps-axi
+    url: https://github.com/orubin/do-apps-axi
+    author: orubin
+    domain: DigitalOcean App Platform
+    description: "Read DigitalOcean App Platform apps: why a deploy failed, recent deploys, health, and run-log errors grouped by kind, read-only with common personal-data and secret patterns redacted. Ships as a Claude Code plugin."
+    admission:
+      status: exception
+      reviewed_revision: f69e1c441bc1d2a8590f7a2639c67d58b715e48c
+      reviewed_components:
+        - package.json
+        - src/bin/do-apps-axi.ts
+        - src/cli.ts
+        - src/commands.ts
+        - src/api.ts
+        - src/logs.ts
+        - src/redact.ts
+        - src/skill.ts
+        - skills/do-apps-axi/SKILL.md
+        - hooks/hooks.json
+        - .claude-plugin/plugin.json
+        - plugin/do-apps-axi.mjs
+        - README.md
+      source_observations:
+        - "Tag v0.1.2 is an annotated tag whose peeled commit is f69e1c441bc1d2a8590f7a2639c67d58b715e48c (package.json do-apps-axi 0.1.2, bin do-apps-axi). The npm registry returns 404 for do-apps-axi, so the pinned source is the artifact. Cloned, npm ci and npm run check passed on Node 22 (79 vitest tests; skills/do-apps-axi/SKILL.md and plugin/do-apps-axi.mjs up to date)."
+        - "Delta from v0.1.1 (35f9d35): src/redact.ts matches quoted secret values to their closing quote character (so apostrophes inside double quotes do not end redaction), adds an unclosed-quote rule when capLine cuts inside a quoted secret, drops any trailing non-space word when no space is near the 4,000-char limit, and appends the (line cut, N chars) note after redaction. An independent 2,397-case boundary sweep across 15 secret types and 3 filler types produced 0 leaks; end-to-end logs --full against a local fake server with a 5,020-char quoted secret across the cut produced 0 leaks from both dist and plugin/do-apps-axi.mjs; 50k-char adversarial inputs ran in < 1 ms."
+        - "Read-only API and secrets: src/api.ts and src/commands.ts issue only GET requests (no POST/PUT/PATCH/DELETE), send DIGITALOCEAN_TOKEN/DIGITALOCEAN_ACCESS_TOKEN only to the API base URL (https: or localhost http:), fetch signed log URLs and health checks without the token, and contain no telemetry. README.md and src/redact.ts explicitly qualify redaction as pattern-based and incomplete (known regex limits remain, such as escaped quotes inside JSON strings)."
+        - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
+        - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
+      exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."

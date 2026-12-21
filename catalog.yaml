@@ -1,7 +1,7 @@
 # Single source of truth for the AXI catalog.
 #
 # To add your AXI: append an entry below, run `pnpm run docs:gen`, and commit
-# this file together with the regenerated README.md and docs/index.html.
+# this file together with the regenerated READMEs and docs/index.html.
 # CI (`pnpm run docs:check`) fails if the rendered tables drift from this file.
 #
 # Descriptions support `inline code` and [markdown links](https://example.com);

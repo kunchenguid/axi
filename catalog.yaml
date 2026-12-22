@@ -1,7 +1,7 @@
 # Single source of truth for the AXI catalog.
 #
 # To add your AXI: append an entry below, run `pnpm run docs:gen`, and commit
-# this file together with the regenerated README.md and docs/index.html.
+# this file together with the regenerated READMEs and docs/index.html.
 # CI (`pnpm run docs:check`) fails if the rendered tables drift from this file.
 #
 # Descriptions support `inline code` and [markdown links](https://example.com);
@@ -3447,8 +3447,55 @@ community:
         - "CLI and plugin behavior: exercised both dist/bin/do-apps-axi.js and plugin/do-apps-axi.mjs with a temp HOME (no files written). Output is TOON on stdout; --version printed 0.1.2, --help and bare command (without token) exited 0, update reported that 0.1.2 is not on npm and how to update a clone (exit 0), and unknown command/flag exited 2 with VALIDATION_ERROR. hooks/hooks.json is a static Claude Code SessionStart echo line with no file reads or network calls; no npx -y do-apps-axi invocation remains in the skill, hook, or README."
         - "Not verified: live DigitalOcean App Platform API responses, Windows, and the Claude Code plugin loader."
       exception: "Principle 7: there is no setup hooks command; the only session integration is the Claude Code plugin's static SessionStart line. The tool is not published to a package registry and is run from the pinned clone or as the plugin bundle."
+  - name: bearings-axi
+    url: https://github.com/ddbaron/bearings-axi
+    author: ddbaron
+    domain: Agent fleet / Kanban
+    description: "Terminal Kanban TUI and AXI CLI for Firstmate homes - reads fleet state read-only into a 4-column board (Captain's Call, Underway, Charted Next, Recently Landed), inspects tasks, and submits captain decisions."
+    admission:
+      status: admitted
+      reviewed_revision: 09f5500e6cb63b28ae53db18f96d6da0ee183ff3
+      reviewed_components:
+        - pyproject.toml
+        - README.md
+        - .agents/skills/bearings-axi/SKILL.md
+        - bearings_axi/_entry.py
+        - bearings_axi/_version.py
+        - bearings_axi/cli.py
+        - bearings_axi/specs.py
+        - bearings_axi/commands.py
+        - bearings_axi/contracts.py
+        - bearings_axi/output.py
+        - bearings_axi/context.py
+        - bearings_axi/setup.py
+        - bearings_axi/firstmate.py
+        - bearings_axi/paths.py
+      source_observations:
+        - "Annotated tag v0.1.1 peels to commit 09f5500e6cb63b28ae53db18f96d6da0ee183ff3 (published on PyPI as bearings-axi 0.1.1, MIT license, script bearings-axi = bearings_axi._entry:main). Cloned at v0.1.1; ruff check ., scripts/check_line_counts.py (0 errors), scripts/check_skill_drift.py, and pytest -q (117/117 passed in a persistent venv) all passed."
+        - "Principles 1-6: bearings_axi/_entry.py answers bare --version/-v/-V from _version.py (0.1.1) before importing toon_format, textual, or cli (observed live). output.py encodes all command results and errors as TOON on stdout (with --json on board). specs.py defines compact default fields and validated --fields projection; contracts.py bounds show bodies (1500 chars), reports (262144 bytes), and decisions (8192 bytes). cli.py strictly rejects unknown options with exit 2 and inline valid flags/usage (observed live on board --bogus-flag). firstmate.py routes reads and writes exclusively through Firstmate scripts with process-group cleanup and idempotent skipped handling."
+        - "Principles 7-10: bare piped bearings-axi with FM_HOME unset prints compact TOON with bin, description, configured: false, status, and help[3] with exit 0 (observed live); TTY launches Textual TUI. setup.py provides opt-in session-start hooks for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs. context.py is read-only and bounded to a 3s timeout. README.md and .agents/skills/bearings-axi/SKILL.md pin installs to 0.1.1/v0.1.1 (verified by check_skill_drift.py)."
+        - "Not verified: interactive Textual TUI rendering on a live TTY and live execution against a running Firstmate home."
   - name: youtube-axi
     url: https://github.com/Alberto-Codes/youtube-axi
     author: Alberto-Codes
     domain: YouTube
     description: "Search captions, read transcripts and comments, and inspect timestamped storyboards and full-size frames with compact TOON output."
+    admission:
+      status: admitted
+      reviewed_revision: 5cb46a7454fd46d7204919f17c178c0bd195e66b
+      reviewed_components:
+        - pyproject.toml
+        - README.md
+        - skills/youtube-axi/SKILL.md
+        - src/youtube_axi/entry.py
+        - src/youtube_axi/adapters/toon.py
+        - src/youtube_axi/adapters/programs.py
+        - src/youtube_axi/adapters/hooks.py
+        - src/youtube_axi/cli/commands.py
+        - src/youtube_axi/cli/home.py
+        - src/youtube_axi/domain/failures.py
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 5cb46a7454fd46d7204919f17c178c0bd195e66b (published on PyPI as youtube-axi 0.1.0, MIT license, Python >=3.12, zero runtime Python dependencies, script youtube-axi = youtube_axi.entry:main). Cloned at v0.1.0; uv run pytest -q (1065 passed) and uv run ruff check . (All checks passed) passed."
+        - "Principles 1-6: src/youtube_axi/entry.py answers bare --version with 0.1.0 before loading the CLI graph (observed live). adapters/toon.py emits TOON 4.4 scalars, objects, inline arrays, and flat tables on stdout. domain/failures.py and cli/commands.py emit structured TOON errors with exit code 2 for unknown commands/flags (observed live: bogus-cmd and video --bogus exit 2 with valid commands/flags and corrective help) and exit code 1 for operational failures."
+        - "Principles 7-10: bare youtube-axi (cli/home.py) prints a compact offline TOON home view with bin, description, cached count, videos, and help[3] with exit 0 (observed live). setup hooks supports opt-in install/uninstall for Claude Code, Codex, and OpenCode with atomic 0600 file writes in adapters/hooks.py; doctor --offline prints structured program/cache diagnostics with exit 0 (observed live). adapters/programs.py launches external binaries via shutil.which and list argv without a shell. skills/youtube-axi/SKILL.md provides agent discovery instructions."
+        - "Not verified: live YouTube network fetches via yt-dlp, frame extraction via ffmpeg, local transcription via whisper-ctranslate2, Windows UTF-8 relaunch, and live harness hook execution inside Claude Code, Codex, or OpenCode."

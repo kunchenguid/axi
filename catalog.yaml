@@ -3554,3 +3554,8 @@ community:
         - "Principles 1-6: src/ff_axi/entry.py answers -v/-V/--version with bare 0.1.0 before importing numpy or commands (observed live). toon.py emits compact TOON tables and scalars on stdout; views.py caps long series (>100 rows) to 10-row previews with explicit counts unless --full is passed, and validates --fields before reading data. errors.py defines stable exit codes (1 runtime, 2 usage, 3 not found, 4 data, 5 mismatch, 6 vintage) and structured TOON errors with code, exit, valid values, and help (observed live: --bogus-flag exits 2 with valid flags; unknown dataset exits 3 with valid[7])."
         - "Principles 7-10: bare ff-axi (cli.py/guide.py) prints a zero-download TOON overview with bin, description, usage, datasets[4], commands, conventions, and examples with exit 0 (observed live). data.py downloads Kenneth French ZIP files on demand into a user cache without shipping copyrighted data. skills/ff-axi/SKILL.md provides agent discovery instructions."
         - "Not verified: live network downloads from Kenneth French's data library (27 skipped tests)."
+  - name: docx-redline-axi
+    url: https://github.com/akchan/docx-redline-axi
+    author: akchan
+    domain: Word documents
+    description: "Write edits into a .docx as Word tracked changes, marking only the changed words (or characters in Chinese, Japanese and Korean) - the source file is never modified, and the copy is written only after seven checks such as reversibility pass."

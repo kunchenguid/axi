@@ -3559,3 +3559,23 @@ community:
     author: ardaatahan
     domain: Music production / Ableton Live
     description: "Read and control an open Ableton Live set (transport, tracks, clips, MIDI notes, mixer, devices, browser, arrangement) through ableton-mcp's Remote Script, with TOON output and mixer, routing, and structural writes refused when the target changed since it was read."
+    admission:
+      status: exception
+      reviewed_revision: 0adb2a96d71d6d637927954eaf203aaff6c9f8fb
+      reviewed_components:
+        - package.json
+        - bin/ableton-axi.js
+        - src/index.ts
+        - src/cli/router.ts
+        - src/output/errors.ts
+        - src/output/toon.ts
+        - src/output/shape.ts
+        - src/commands/home.ts
+        - src/ableton/client.ts
+        - skills/ableton-axi/SKILL.md
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 0adb2a96d71d6d637927954eaf203aaff6c9f8fb (MIT license, Node >=20, TypeScript, zero runtime dependencies, bin ableton-axi = bin/ableton-axi.js; private package installed from clone, not published to npm). Cloned at v0.1.0; npm ci, npm run typecheck, npm test (5 files, 36 passed), and npm run skill:check all passed."
+        - "Principles 1-6: bin/ableton-axi.js answers bare -v/-V/--version with 0.1.0 before importing dist/index.js (observed live). src/output/toon.ts and shape.ts emit TOON on stdout with 500-char cell previews (--full to expand) and validate --fields against actual columns. src/output/errors.ts and src/cli/router.ts emit structured TOON error/suggestion documents with exit code 2 for unknown commands/flags (observed live: bogus-cmd and transport play --bogus) and exit code 1 for Live unreachable/refused errors."
+        - "Principles 7-10: bare ableton-axi (src/commands/home.ts) connects to AbletonMCP TCP (127.0.0.1:9877, configurable via ABLETON_HOST/ABLETON_PORT) for a live session view and falls back cleanly to an offline TOON home view with exit 0 when Live is not running (observed live against port 59999). Guarded writes require --target-id from reads. skills/ableton-axi/SKILL.md documents all 56 commands and conventions."
+        - "Not verified: live TCP connection against Ableton Live 12 with AbletonMCP Remote Script 1.9.0, and live execution on Windows."
+      exception: "Principle 7: there is no setup hooks command; agent discovery is provided via the on-demand skill (skills/ableton-axi/SKILL.md) only. The tool is not published to npm and is installed from a clone."

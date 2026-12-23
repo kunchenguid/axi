@@ -3475,3 +3475,27 @@ community:
         - "Principles 1-6: bearings_axi/_entry.py answers bare --version/-v/-V from _version.py (0.1.1) before importing toon_format, textual, or cli (observed live). output.py encodes all command results and errors as TOON on stdout (with --json on board). specs.py defines compact default fields and validated --fields projection; contracts.py bounds show bodies (1500 chars), reports (262144 bytes), and decisions (8192 bytes). cli.py strictly rejects unknown options with exit 2 and inline valid flags/usage (observed live on board --bogus-flag). firstmate.py routes reads and writes exclusively through Firstmate scripts with process-group cleanup and idempotent skipped handling."
         - "Principles 7-10: bare piped bearings-axi with FM_HOME unset prints compact TOON with bin, description, configured: false, status, and help[3] with exit 0 (observed live); TTY launches Textual TUI. setup.py provides opt-in session-start hooks for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs. context.py is read-only and bounded to a 3s timeout. README.md and .agents/skills/bearings-axi/SKILL.md pin installs to 0.1.1/v0.1.1 (verified by check_skill_drift.py)."
         - "Not verified: interactive Textual TUI rendering on a live TTY and live execution against a running Firstmate home."
+  - name: youtube-axi
+    url: https://github.com/Alberto-Codes/youtube-axi
+    author: Alberto-Codes
+    domain: YouTube
+    description: "Search captions, read transcripts and comments, and inspect timestamped storyboards and full-size frames with compact TOON output."
+    admission:
+      status: admitted
+      reviewed_revision: 5cb46a7454fd46d7204919f17c178c0bd195e66b
+      reviewed_components:
+        - pyproject.toml
+        - README.md
+        - skills/youtube-axi/SKILL.md
+        - src/youtube_axi/entry.py
+        - src/youtube_axi/adapters/toon.py
+        - src/youtube_axi/adapters/programs.py
+        - src/youtube_axi/adapters/hooks.py
+        - src/youtube_axi/cli/commands.py
+        - src/youtube_axi/cli/home.py
+        - src/youtube_axi/domain/failures.py
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 5cb46a7454fd46d7204919f17c178c0bd195e66b (published on PyPI as youtube-axi 0.1.0, MIT license, Python >=3.12, zero runtime Python dependencies, script youtube-axi = youtube_axi.entry:main). Cloned at v0.1.0; uv run pytest -q (1065 passed) and uv run ruff check . (All checks passed) passed."
+        - "Principles 1-6: src/youtube_axi/entry.py answers bare --version with 0.1.0 before loading the CLI graph (observed live). adapters/toon.py emits TOON 4.4 scalars, objects, inline arrays, and flat tables on stdout. domain/failures.py and cli/commands.py emit structured TOON errors with exit code 2 for unknown commands/flags (observed live: bogus-cmd and video --bogus exit 2 with valid commands/flags and corrective help) and exit code 1 for operational failures."
+        - "Principles 7-10: bare youtube-axi (cli/home.py) prints a compact offline TOON home view with bin, description, cached count, videos, and help[3] with exit 0 (observed live). setup hooks supports opt-in install/uninstall for Claude Code, Codex, and OpenCode with atomic 0600 file writes in adapters/hooks.py; doctor --offline prints structured program/cache diagnostics with exit 0 (observed live). adapters/programs.py launches external binaries via shutil.which and list argv without a shell. skills/youtube-axi/SKILL.md provides agent discovery instructions."
+        - "Not verified: live YouTube network fetches via yt-dlp, frame extraction via ffmpeg, local transcription via whisper-ctranslate2, Windows UTF-8 relaunch, and live harness hook execution inside Claude Code, Codex, or OpenCode."

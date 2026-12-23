@@ -3529,3 +3529,28 @@ community:
         - "Principles 7-10: bare tts-axi shows bin, description, ready state, endpoint, voice, model, api_key_configured, detected players, config_path, and adaptive next-step help with no network call (exit 0). Opt-in setup hooks supports --project/--user, --dry-run, --status, and --uninstall for Claude Code, Codex, and OpenCode, refuses project symlinks and unmanaged OpenCode files, and preserves malformed JSON without overwriting (verified live in a temp HOME/project). context performs a bounded 2s reachability probe without synthesizing audio (always exit 0). README.md and .agents/skills/tts-axi/SKILL.md document PyPI installs and pin GitHub/skill installs to v0.1.2."
         - "Safety and secrets: player.py launches local audio players with fixed subprocess argv lists (no shell); config --api-key-stdin writes 0700 dir / 0600 config.json; OPENAI_API_KEY is only sent to api.openai.com; output.py redacts configured, env, and --api-key flag secrets across stdout documents and error messages."
         - "Not verified: live speech synthesis against an external OpenAI-compatible server, audible playback through macOS CoreAudio or Linux audio devices, microphone courtesy detection with a live microphone, Windows, and runtime hook loading inside Claude Code, Codex, or OpenCode."
+
+  - name: ff-axi
+    url: https://github.com/MadalinST/ff-axi
+    author: MadalinST
+    domain: Quant finance
+    description: "Analyze Fama-French factors - performance, regressions, GRS and spanning tests, volatility timing - and check a published paper's numbers cell by cell, with compact TOON output."
+    admission:
+      status: admitted
+      reviewed_revision: 8a0f864dbc70bfe391816f526a84d604865fb62e
+      reviewed_components:
+        - pyproject.toml
+        - README.md
+        - skills/ff-axi/SKILL.md
+        - src/ff_axi/entry.py
+        - src/ff_axi/errors.py
+        - src/ff_axi/toon.py
+        - src/ff_axi/cli.py
+        - src/ff_axi/guide.py
+        - src/ff_axi/views.py
+        - src/ff_axi/data.py
+      source_observations:
+        - "Annotated tag v0.1.0 peels to commit 8a0f864dbc70bfe391816f526a84d604865fb62e (published on PyPI as ff-axi 0.1.0, MIT license, Python >=3.12, single runtime dependency numpy>=1.26, script ff-axi = ff_axi.entry:main). Cloned at v0.1.0; ruff check . (All checks passed) and pytest -q (615 passed, 27 skipped) passed."
+        - "Principles 1-6: src/ff_axi/entry.py answers -v/-V/--version with bare 0.1.0 before importing numpy or commands (observed live). toon.py emits compact TOON tables and scalars on stdout; views.py caps long series (>100 rows) to 10-row previews with explicit counts unless --full is passed, and validates --fields before reading data. errors.py defines stable exit codes (1 runtime, 2 usage, 3 not found, 4 data, 5 mismatch, 6 vintage) and structured TOON errors with code, exit, valid values, and help (observed live: --bogus-flag exits 2 with valid flags; unknown dataset exits 3 with valid[7])."
+        - "Principles 7-10: bare ff-axi (cli.py/guide.py) prints a zero-download TOON overview with bin, description, usage, datasets[4], commands, conventions, and examples with exit 0 (observed live). data.py downloads Kenneth French ZIP files on demand into a user cache without shipping copyrighted data. skills/ff-axi/SKILL.md provides agent discovery instructions."
+        - "Not verified: live network downloads from Kenneth French's data library (27 skipped tests)."

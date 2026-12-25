@@ -167,6 +167,36 @@ describe("detectInstallMethod", () => {
     ).toEqual({ kind: "npm-global" });
   });
 
+  describe("nvm-for-windows", () => {
+    const env = {
+      NVM_HOME: "C:\\Users\\me\\AppData\\Local\\nvm",
+      NVM_SYMLINK: "C:\\nvm4w\\nodejs",
+      APPDATA: "C:\\Users\\me\\AppData\\Roaming",
+    };
+
+    it.each([
+      "C:/Users/me/AppData/Local/nvm/v24.15.0/node_modules/@s/t/dist/bin.js",
+      "C:\\Users\\me\\AppData\\Local\\nvm\\v24.15.0\\node_modules\\@s\\t\\dist\\bin.js",
+      "C:/nvm4w/nodejs/node_modules/@s/t/dist/bin.js",
+      "C:/Users/me/AppData/Roaming/npm/node_modules/@s/t/dist/bin.js",
+    ])("detects %s as an npm global install", (entry) => {
+      expect(detectInstallMethod({ entry, env })).toEqual({
+        kind: "npm-global",
+      });
+    });
+
+    it.each([
+      "C:/Users/me/AppData/Local/nvm/my-app/node_modules/@s/t/dist/bin.js",
+      "C:/Users/me/AppData/Local/nvm/v24.15.0/my-app/node_modules/@s/t/dist/bin.js",
+      "C:/Users/me/AppData/Local/nvm-projects/v24.15.0/node_modules/@s/t/dist/bin.js",
+      "C:/Users/me/code/nvm/v24.15.0/node_modules/@s/t/dist/bin.js",
+      "C:/nvm4w/nodejs/my-app/node_modules/@s/t/dist/bin.js",
+      "C:/nvm4w/nodejs-old/node_modules/@s/t/dist/bin.js",
+    ])("does not treat lookalike path %s as a global install", (entry) => {
+      expect(detectInstallMethod({ entry, env })).toEqual({ kind: "unknown" });
+    });
+  });
+
   it("detects pnpm global installs", () => {
     expect(
       detectInstallMethod({

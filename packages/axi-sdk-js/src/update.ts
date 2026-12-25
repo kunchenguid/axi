@@ -353,9 +353,26 @@ function isKnownVersionManagerNpmGlobal(
   path: string,
   env: NodeJS.ProcessEnv,
 ): boolean {
-  return versionManagerNodeRoots(env).some(
-    (root) =>
-      isPathInsideRoot(path, root) && path.includes("/lib/node_modules/"),
+  return (
+    versionManagerNodeRoots(env).some(
+      (root) =>
+        isPathInsideRoot(path, root) && path.includes("/lib/node_modules/"),
+    ) || isNvmWindowsNpmGlobal(path, env)
+  );
+}
+
+// nvm-windows 1.x keeps each Node version in `%NVM_HOME%\v<version>` and links
+// the active one at `%NVM_SYMLINK%`. npm on Windows puts globals directly in
+// `<prefix>\node_modules`, with no `lib` segment.
+function isNvmWindowsNpmGlobal(path: string, env: NodeJS.ProcessEnv): boolean {
+  const nvmHome = normalizePathRoot(env.NVM_HOME);
+  const nvmSymlink = normalizePathRoot(env.NVM_SYMLINK);
+  return (
+    (nvmHome !== undefined &&
+      isPathInsideRoot(path, nvmHome) &&
+      /^\/v\d+\.\d+\.\d+\/node_modules\//.test(path.slice(nvmHome.length))) ||
+    (nvmSymlink !== undefined &&
+      isPathInsideRoot(path, `${nvmSymlink}/node_modules`))
   );
 }
 

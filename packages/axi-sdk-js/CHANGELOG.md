@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.15](https://github.com/kunchenguid/axi/compare/axi-sdk-js-v0.1.14...axi-sdk-js-v0.1.15) (2026-12-25)
+
+
+### Bug Fixes
+
+* **axi-sdk-js:** detect npm-global installs under nvm-windows 1.x ([#323](https://github.com/kunchenguid/axi/issues/323)) ([7d35014](https://github.com/kunchenguid/axi/commit/7d35014d58f59cb2741cb8db923ff8663f3625cb)), closes [#269](https://github.com/kunchenguid/axi/issues/269)
+
 ## [0.1.14](https://github.com/kunchenguid/axi/compare/axi-sdk-js-v0.1.13...axi-sdk-js-v0.1.14) (2026-11-05)
 
 

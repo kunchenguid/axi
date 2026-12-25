@@ -3656,3 +3656,8 @@ community:
         - "Principles 1-6: src/docx_redline_axi/entry.py answers bare -v/-V/--version with 0.1.0 from __init__.py before importing cli (observed live). toon.py encodes all results and errors as TOON on stdout. errors.py and cli.py emit structured TOON VALIDATION_ERROR documents with exit code 2 for unknown commands/flags (observed live: bogus-cmd and read --bogus-flag) and exit code 1 for operational failures. engine/checks.py verifies reversibility, insertion independence, preservation of other authors' revisions, and well-formed revision markup before writing output; the source .docx is never modified."
         - "Principles 7-10: bare docx-redline-axi (home.py) prints a compact bounded TOON home view with exit 0 (observed live); context prints nothing when no .docx files are in the folder (observed live). hooks.py provides opt-in session-start hooks (setup hooks/status/remove) for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs (setup status observed live in isolated HOME). skills/docx-redline-axi/SKILL.md documents all commands, findings workflow, and conventions."
         - "Not verified: live rendering of generated tracked changes in Microsoft Word, and live execution on CJK manuscripts outside the test suite."
+  - name: corelx-axi
+    url: https://github.com/TheJarv1s/CorelX
+    author: TheJarv1s
+    domain: Vector design / CorelDRAW
+    description: "Inspect CorelDRAW documents, automate editable vector layouts and prepress through confirmed batches, and verify CDR, PDF, and PNG artifacts using a local Windows CLI with compact TOON output."

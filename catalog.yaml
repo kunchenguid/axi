@@ -3554,6 +3554,57 @@ community:
         - "Principles 1-6: src/ff_axi/entry.py answers -v/-V/--version with bare 0.1.0 before importing numpy or commands (observed live). toon.py emits compact TOON tables and scalars on stdout; views.py caps long series (>100 rows) to 10-row previews with explicit counts unless --full is passed, and validates --fields before reading data. errors.py defines stable exit codes (1 runtime, 2 usage, 3 not found, 4 data, 5 mismatch, 6 vintage) and structured TOON errors with code, exit, valid values, and help (observed live: --bogus-flag exits 2 with valid flags; unknown dataset exits 3 with valid[7])."
         - "Principles 7-10: bare ff-axi (cli.py/guide.py) prints a zero-download TOON overview with bin, description, usage, datasets[4], commands, conventions, and examples with exit 0 (observed live). data.py downloads Kenneth French ZIP files on demand into a user cache without shipping copyrighted data. skills/ff-axi/SKILL.md provides agent discovery instructions."
         - "Not verified: live network downloads from Kenneth French's data library (27 skipped tests)."
+  - name: ableton-axi
+    url: https://github.com/ardaatahan/ableton-axi
+    author: ardaatahan
+    domain: Music production / Ableton Live
+    description: "Read and control an open Ableton Live set (transport, tracks, clips, MIDI notes, mixer, devices, browser, arrangement) through ableton-mcp's Remote Script, with TOON output and mixer, routing, and structural writes refused when the target changed since it was read."
+    admission:
+      status: exception
+      reviewed_revision: 0adb2a96d71d6d637927954eaf203aaff6c9f8fb
+      reviewed_components:
+        - package.json
+        - bin/ableton-axi.js
+        - src/index.ts
+        - src/cli/router.ts
+        - src/output/errors.ts
+        - src/output/toon.ts
+        - src/output/shape.ts
+        - src/commands/home.ts
+        - src/ableton/client.ts
+        - skills/ableton-axi/SKILL.md
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 0adb2a96d71d6d637927954eaf203aaff6c9f8fb (MIT license, Node >=20, TypeScript, zero runtime dependencies, bin ableton-axi = bin/ableton-axi.js; private package installed from clone, not published to npm). Cloned at v0.1.0; npm ci, npm run typecheck, npm test (5 files, 36 passed), and npm run skill:check all passed."
+        - "Principles 1-6: bin/ableton-axi.js answers bare -v/-V/--version with 0.1.0 before importing dist/index.js (observed live). src/output/toon.ts and shape.ts emit TOON on stdout with 500-char cell previews (--full to expand) and validate --fields against actual columns. src/output/errors.ts and src/cli/router.ts emit structured TOON error/suggestion documents with exit code 2 for unknown commands/flags (observed live: bogus-cmd and transport play --bogus) and exit code 1 for Live unreachable/refused errors."
+        - "Principles 7-10: bare ableton-axi (src/commands/home.ts) connects to AbletonMCP TCP (127.0.0.1:9877, configurable via ABLETON_HOST/ABLETON_PORT) for a live session view and falls back cleanly to an offline TOON home view with exit 0 when Live is not running (observed live against port 59999). Guarded writes require --target-id from reads. skills/ableton-axi/SKILL.md documents all 56 commands and conventions."
+        - "Not verified: live TCP connection against Ableton Live 12 with AbletonMCP Remote Script 1.9.0, and live execution on Windows."
+      exception: "Principle 7: there is no setup hooks command; agent discovery is provided via the on-demand skill (skills/ableton-axi/SKILL.md) only. The tool is not published to npm and is installed from a clone."
+  - name: gemini-axi
+    url: https://github.com/jgfurlan/gemini-axi
+    author: jgfurlan
+    domain: Gemini Web App
+    description: "Chat, run Deep Research, and use Gems through the signed-in Gemini Web App over Chrome DevTools Protocol, with compact TOON output and no API key."
+    admission:
+      status: exception
+      reviewed_revision: dc62749b1606880eb787c5332fdf568dfe70b26c
+      reviewed_components:
+        - src/main.rs
+        - src/cli.rs
+        - src/error.rs
+        - src/output.rs
+        - src/inspect.rs
+        - src/integration.rs
+        - .agents/skills/gemini-axi/SKILL.md
+        - Cargo.toml
+        - README.md
+      source_observations:
+        - "At tag v0.1.0, revision dc62749b1606880eb787c5332fdf568dfe70b26c, src/main.rs prints the crate version for -v, -V, and --version before any browser access, and clap rejects unknown flags and missing required arguments before any CDP connection; those usage errors are emitted on stdout as a TOON error with code usage, the subcommand's flags and examples, and exit 2. For a missing required argument the message keeps only the first line of clap's text, so it reads `the following required arguments were not provided:` without naming the argument; the required line is printed separately as `required:` in the same output."
+        - "The no-argument home view (src/inspect.rs, src/main.rs) observes a fresh Gemini tab without sending a prompt and reports browser, login, and models; an unreachable browser is a successful result with `browser: unreachable` and exit 0. `gem` with no arguments prints a count and an explicit `No Gems found in this Gemini account` state when the list is empty."
+        - "Responses preview the first 1000 Unicode characters with chars and truncated fields; --full prints everything and -o saves the full Markdown, and a truncated response suggests that escape hatch. Default `--fields` selection and `gem` lists of id and name keep the schema small; every output ends with help lines carrying the next command and the non-default --cdp endpoint."
+        - "src/error.rs and src/main.rs map failures to stable codes (for example research_incomplete) with an actionable help command and exit 1, and usage errors to exit 2; nothing prompts interactively. src/output.rs encodes TOON from typed data at the output boundary."
+        - "src/integration.rs writes agent configuration only from `--setup-hooks claude|codex|opencode`: it installs SessionStart and SessionEnd entries (project-scoped), repairs them in place, and refuses to overwrite an unmanaged .opencode/plugins/gemini-axi.js; the committed .agents/skills/gemini-axi/SKILL.md is generated from the CLI guidance and `--check-skill` fails on drift."
+        - "Not verified: behavior against the live Gemini Web App, whose page selectors can change; the repository carries no CI workflow and no LICENSE file (Cargo.toml declares MIT), and the binary is built from source with cargo rather than published to a package registry."
+      exception: "Principle 6 gap: the required-argument usage message keeps only clap's first line and drops the argument name; the required line printed beside it names the missing input."
   - name: docx-redline-axi
     url: https://github.com/akchan/docx-redline-axi
     author: akchan

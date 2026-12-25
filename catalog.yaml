@@ -3605,3 +3605,27 @@ community:
         - "src/integration.rs writes agent configuration only from `--setup-hooks claude|codex|opencode`: it installs SessionStart and SessionEnd entries (project-scoped), repairs them in place, and refuses to overwrite an unmanaged .opencode/plugins/gemini-axi.js; the committed .agents/skills/gemini-axi/SKILL.md is generated from the CLI guidance and `--check-skill` fails on drift."
         - "Not verified: behavior against the live Gemini Web App, whose page selectors can change; the repository carries no CI workflow and no LICENSE file (Cargo.toml declares MIT), and the binary is built from source with cargo rather than published to a package registry."
       exception: "Principle 6 gap: the required-argument usage message keeps only clap's first line and drops the argument name; the required line printed beside it names the missing input."
+  - name: instagram-axi
+    url: https://github.com/Alberto-Codes/instagram-axi
+    author: Alberto-Codes
+    domain: Instagram
+    description: "Read Instagram posts and Reels in small steps - caption, comments, carousel slides, video frames, a local transcript and profiles - signed out by default, with compact TOON output."
+    admission:
+      status: admitted
+      reviewed_revision: 1eebf286bc026f34debf88c0fd9137582cd949c4
+      reviewed_components:
+        - pyproject.toml
+        - src/instagram_axi/entry.py
+        - src/instagram_axi/cli/__init__.py
+        - src/instagram_axi/cli/common.py
+        - src/instagram_axi/cli/home.py
+        - src/instagram_axi/cli/arguments.py
+        - src/instagram_axi/cli/setup.py
+        - src/instagram_axi/adapters/toon.py
+        - src/instagram_axi/adapters/hooks.py
+        - skills/instagram-axi/SKILL.md
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 1eebf286bc026f34debf88c0fd9137582cd949c4 (MIT license, Python >=3.12, zero runtime dependencies, console script instagram-axi = instagram_axi.entry:main). Cloned at v0.1.0; uv run pytest -q passed (538 passed)."
+        - "Principles 1-6: entry.py answers bare -v/-V/--version with 0.1.0 before importing instagram_axi.cli (observed live). adapters/toon.py emits compact TOON on stdout for both results and errors; cli/arguments.py validates commands and flags upfront and exits 2 with structured TOON error, valid commands/flags, and help lines (observed live: bogus-cmd and post --bogus-flag)."
+        - "Principles 7-10: bare instagram-axi (cli/home.py) prints a compact TOON home view with bin, description, commands[12], cache summary, and help lines with exit 0 (observed live); --help prints a structured TOON reference (observed live). cli/setup.py and adapters/hooks.py provide opt-in setup hooks / --uninstall with atomic 0o600 writes and symlink checks. Signed out by default; cookie mode requires explicit setup login or --cookies-from-browser. skills/instagram-axi/SKILL.md documents commands and conventions."
+        - "Not verified: live network fetches against Instagram (tests use recorded fixtures) and live execution on Windows."

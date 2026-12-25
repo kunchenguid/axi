@@ -3629,3 +3629,30 @@ community:
         - "Principles 1-6: entry.py answers bare -v/-V/--version with 0.1.0 before importing instagram_axi.cli (observed live). adapters/toon.py emits compact TOON on stdout for both results and errors; cli/arguments.py validates commands and flags upfront and exits 2 with structured TOON error, valid commands/flags, and help lines (observed live: bogus-cmd and post --bogus-flag)."
         - "Principles 7-10: bare instagram-axi (cli/home.py) prints a compact TOON home view with bin, description, commands[12], cache summary, and help lines with exit 0 (observed live); --help prints a structured TOON reference (observed live). cli/setup.py and adapters/hooks.py provide opt-in setup hooks / --uninstall with atomic 0o600 writes and symlink checks. Signed out by default; cookie mode requires explicit setup login or --cookies-from-browser. skills/instagram-axi/SKILL.md documents commands and conventions."
         - "Not verified: live network fetches against Instagram (tests use recorded fixtures) and live execution on Windows."
+  - name: docx-redline-axi
+    url: https://github.com/akchan/docx-redline-axi
+    author: akchan
+    domain: Word documents
+    description: "Write edits into a .docx as Word tracked changes, marking only the changed words (or characters in Chinese, Japanese and Korean) - the source file is never modified, and the copy is written only after seven checks such as reversibility pass."
+    admission:
+      status: admitted
+      reviewed_revision: 2348f300a9c37794d918dfe2b12c54df58448977
+      reviewed_components:
+        - pyproject.toml
+        - README.md
+        - skills/docx-redline-axi/SKILL.md
+        - src/docx_redline_axi/__init__.py
+        - src/docx_redline_axi/entry.py
+        - src/docx_redline_axi/cli.py
+        - src/docx_redline_axi/argspec.py
+        - src/docx_redline_axi/errors.py
+        - src/docx_redline_axi/toon.py
+        - src/docx_redline_axi/home.py
+        - src/docx_redline_axi/hooks.py
+        - src/docx_redline_axi/commands.py
+        - src/docx_redline_axi/engine/checks.py
+      source_observations:
+        - "Tag v0.1.0 resolves to commit 2348f300a9c37794d918dfe2b12c54df58448977 (published on PyPI as docx-redline-axi 0.1.0, MIT license, Python >=3.11, single runtime dependency lxml>=5.0, script docx-redline-axi = docx_redline_axi.entry:main). Cloned at v0.1.0; uv run ruff check . (All checks passed) and uv run pytest (171 passed) passed."
+        - "Principles 1-6: src/docx_redline_axi/entry.py answers bare -v/-V/--version with 0.1.0 from __init__.py before importing cli (observed live). toon.py encodes all results and errors as TOON on stdout. errors.py and cli.py emit structured TOON VALIDATION_ERROR documents with exit code 2 for unknown commands/flags (observed live: bogus-cmd and read --bogus-flag) and exit code 1 for operational failures. engine/checks.py verifies reversibility, insertion independence, preservation of other authors' revisions, and well-formed revision markup before writing output; the source .docx is never modified."
+        - "Principles 7-10: bare docx-redline-axi (home.py) prints a compact bounded TOON home view with exit 0 (observed live); context prints nothing when no .docx files are in the folder (observed live). hooks.py provides opt-in session-start hooks (setup hooks/status/remove) for Claude Code, Codex, and OpenCode, refusing disposable uvx/pipx-run installs (setup status observed live in isolated HOME). skills/docx-redline-axi/SKILL.md documents all commands, findings workflow, and conventions."
+        - "Not verified: live rendering of generated tracked changes in Microsoft Word, and live execution on CJK manuscripts outside the test suite."

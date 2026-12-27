@@ -3661,3 +3661,28 @@ community:
     author: TheJarv1s
     domain: Vector design / CorelDRAW
     description: "Inspect CorelDRAW documents, automate editable vector layouts and prepress through confirmed batches, and verify CDR, PDF, and PNG artifacts using a local Windows CLI with compact TOON output."
+  - name: codebase-search-axi
+    url: https://github.com/pikos-apikos/codebase-search-axi
+    author: pikos-apikos
+    domain: Codebase search
+    description: "Bounded, read-only codebase file discovery, pattern search, context, counts, and metrics around ripgrep with mandatory secret exclusions and compact TOON output."
+    admission:
+      status: admitted
+      reviewed_revision: 2f5f7a22236fa65d0e71f8f01a645cfbe237ca81
+      reviewed_components:
+        - package.json
+        - bin/codebase-search
+        - src/version.ts
+        - src/cli.ts
+        - src/argv.ts
+        - src/policy.ts
+        - src/backend.ts
+        - src/results.ts
+        - skills/codebase-search/SKILL.md
+        - README.md
+      source_observations:
+        - "Annotated tag v0.1.2 peels to commit 2f5f7a22236fa65d0e71f8f01a645cfbe237ca81 (MIT license, Node >=20, axi-sdk-js 0.1.14, @toon-format/toon 2.3.1, smol-toml 1.9.0; GitHub release tarball codebase-search-axi-0.1.2.tgz SHA-256 22fc7853521f34573c8a0b95f01d7ac8b5679ffa0b0f82299f6c4986cc36d6ce). Cloned at v0.1.2; npm test (76/76 passed), npm run check:skill, and npm run package:check all passed."
+        - "Principles 1-6: bin/codebase-search answers -v/-V/--version via axi-sdk-js/fast-path from leaf src/version.ts (0.1.2) before loading src/cli.ts. Output defaults to TOON with explicit --json; default search rows emit minimal fields (path, line, column, text) with extra detail opt-in via --fields; display/scan bounds report truthful complete.{scan,display} and count/returned/total aggregates; empty matches exit 0 with count: 0; formatCliError maps usage/unknown-flag errors to exit 2 in both TOON and JSON modes while naming the command's valid flags."
+        - "Principles 7-10: bare codebase-search prints live workspace orientation (bin, description, root, bounded file_count, top_file_types, help) with exit 0; files, search, and context include contextual next-step help hints naming the bounds that truncated output; setup hooks <install|status|uninstall> defaults to ambient $HOME (with optional --home PATH override) for Claude Code, Codex, and OpenCode via axi-sdk-js 0.1.14; skills/codebase-search/SKILL.md provides portable discovery instructions."
+        - "Safety: src/policy.ts enforces mandatory secret exclusions (.git, .env*, id_rsa*, .pem/.key/.crt/.cer/.p12/.pfx) before invoking ripgrep in every mode including --full, and rejects denied roots including via symlinks."
+      exception: "Stateless read-only search CLI; opt-in SessionStart hooks are implemented via axi-sdk-js 0.1.14 while session-end capture hooks are omitted."

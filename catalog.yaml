@@ -3686,3 +3686,8 @@ community:
         - "Principles 7-10: bare codebase-search prints live workspace orientation (bin, description, root, bounded file_count, top_file_types, help) with exit 0; files, search, and context include contextual next-step help hints naming the bounds that truncated output; setup hooks <install|status|uninstall> defaults to ambient $HOME (with optional --home PATH override) for Claude Code, Codex, and OpenCode via axi-sdk-js 0.1.14; skills/codebase-search/SKILL.md provides portable discovery instructions."
         - "Safety: src/policy.ts enforces mandatory secret exclusions (.git, .env*, id_rsa*, .pem/.key/.crt/.cer/.p12/.pfx) before invoking ripgrep in every mode including --full, and rejects denied roots including via symlinks."
       exception: "Stateless read-only search CLI; opt-in SessionStart hooks are implemented via axi-sdk-js 0.1.14 while session-end capture hooks are omitted."
+  - name: search-console-axi
+    url: https://github.com/Dematom1/search-console-axi
+    author: Dematom1
+    domain: Google Search Console
+    description: "Google Search Console performance reports, sitemaps and URL inspection, plus preview-gated sitemap submits and Indexing API notifications for job-posting and livestream pages, in compact TOON output."

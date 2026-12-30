@@ -38,20 +38,20 @@ export function prepareOutput(
 ): AxiStructuredOutput {
   if (!previews) return output;
 
-  const commands = new Set<string>();
-  let truncated = false;
+  const commands = new Set<string | undefined>();
 
   function visit(value: unknown): unknown {
     if (value === null || typeof value !== "object") return value;
     if (previews?.has(value)) {
       const preview = value as Preview;
       if (!preview.truncated) return preview.value;
-      truncated = true;
-      const command = fullCommands.get(value);
-      if (command) commands.add(command);
+      commands.add(fullCommands.get(value));
       return `${preview.value}... (truncated, ${preview.totalChars} chars total)`;
     }
+    return visitChildren(value);
+  }
 
+  function visitChildren(value: object): object {
     const proto = Object.getPrototypeOf(value);
     if (!Array.isArray(value) && proto !== Object.prototype && proto !== null) {
       return value;
@@ -78,14 +78,13 @@ export function prepareOutput(
     return copy ?? value;
   }
 
-  const rendered = visit(
-    previews.has(output) ? { value: output } : output,
-  ) as AxiStructuredOutput;
-  if (!truncated) return rendered;
+  const rendered = visitChildren(output) as AxiStructuredOutput;
+  if (commands.size === 0) return rendered;
 
+  const [command] = commands;
   const hint =
-    commands.size === 1
-      ? `Run \`${[...commands][0]}\` to see complete text`
+    commands.size === 1 && command
+      ? `Run \`${command}\` to see complete text`
       : "Run the same command with `--full` to see complete text";
   const help = rendered.help ?? [];
   const entries = Array.isArray(help) ? help : [help];

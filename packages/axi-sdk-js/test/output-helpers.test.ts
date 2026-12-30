@@ -69,7 +69,7 @@ describe("truncateText", () => {
         '  "a😀... (truncated, 3 chars total)"',
         '  "a... (truncated, 3 chars total)"',
         "  ok",
-        "help[2]: first," + hint,
+        "help[2]: first," + genericHint,
       ].join("\n"),
     );
     expect(rows[0].body).toBe(body);
@@ -114,6 +114,17 @@ describe("truncateText", () => {
       'body: "ab... (truncated, 3 chars total)"\nhelp[1]: ' +
       genericHint +
       "\n";
+    expect(await run(["list"], handler)).toEqual({ exitCode: 0, output });
+    const bin = collapseHomeDirectory(process.argv[1] ?? "");
+    expect(await run([], handler)).toEqual({
+      exitCode: 0,
+      output: encode({ bin, description: "Manage tasks" }) + "\n" + output,
+    });
+  });
+
+  it("encodes a preview returned as the whole output as an ordinary object", async () => {
+    const handler = () => truncateText("abc", { limit: 2, fullCommand });
+    const output = "value: ab\ntruncated: true\ntotalChars: 3\n";
     expect(await run(["list"], handler)).toEqual({ exitCode: 0, output });
     const bin = collapseHomeDirectory(process.argv[1] ?? "");
     expect(await run([], handler)).toEqual({

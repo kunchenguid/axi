@@ -87,7 +87,10 @@ function listTasks(
 
 Pass the `truncateText` result directly as a field. When text exceeds `limit`
 (default 1,000 Unicode code points), `runAxiCli` adds the total length and one
-`--full` hint. Supply `fullCommand` to name the exact command. Your handler
+`--full` hint. Supply `fullCommand` to name the exact command. It must be one
+command that shows every truncated text of that output in full, with a
+placeholder for lists, for example `tasks view <id> --full`. The hint names it
+only when every truncated text supplies the same `fullCommand`. Your handler
 implements the flags and returns the original text for `--full`.
 
 ## Built-in self-update

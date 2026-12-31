@@ -55,6 +55,44 @@ await runAxiCli({
 });
 ```
 
+## Output helpers
+
+A list handler can return a small set of columns by default, add columns from
+`--fields`, and preview long text only when requested.
+
+```ts
+import { listOutput, projectFields, truncateText } from "axi-sdk-js";
+
+function listTasks(
+  tasks: { id: number; title: string; body: string }[],
+  total: number,
+  fields?: string,
+  full = false,
+) {
+  const rows = projectFields(tasks, fields, {
+    defaults: ["id", "title"],
+    allowed: ["id", "title", "body"],
+  });
+  for (const row of rows) {
+    if (!full && typeof row.body === "string") {
+      row.body = truncateText(row.body);
+    }
+  }
+  return listOutput("tasks", rows, {
+    total,
+    revealCommand: "tasks list --all",
+  });
+}
+```
+
+Pass the `truncateText` result directly as a field. When text exceeds `limit`
+(default 1,000 Unicode code points), `runAxiCli` adds the total length and one
+`--full` hint. Supply `fullCommand` to name the exact command. It must be one
+command that shows every truncated text of that output in full, with a
+placeholder for lists, for example `tasks view <id> --full`. The hint names it
+only when every truncated text supplies the same `fullCommand`. Your handler
+implements the flags and returns the original text for `--full`.
+
 ## Built-in self-update
 
 `runAxiCli()` reserves `update` as a built-in command, so every tool gains `<tool> update` and `<tool> update --check` with **zero per-tool code**.
@@ -109,6 +147,9 @@ full command graph.
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `runAxiCli()`                           | Shared runtime for command-first dispatch, bare `--help`/`--version` handling, the built-in `update` command, lazy context resolution, home header injection, TOON serialization, and errors |
 | `axi-sdk-js/fast-path`: `tryFastPath()` | Dependency-free subpath for handling a bare `-v`, `-V`, or `--version` before loading the full CLI graph; all other arguments fall through unchanged                                         |
+| `truncateText()`                        | Preview long text and suggest how to read it in full                                                                                                                                         |
+| `listOutput()`                          | Show page and total counts, an optional reveal command, or an explicit empty result                                                                                                          |
+| `projectFields()`                       | Add validated fields to default columns and fill missing values with `null`                                                                                                                  |
 
 ### Advanced Exports
 

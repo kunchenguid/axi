@@ -1,5 +1,6 @@
 import { homedir } from "node:os";
 import { encode } from "@toon-format/toon";
+import { prepareOutput } from "./output-helpers.js";
 
 export type AxiStructuredOutput = Record<string, unknown>;
 export type AxiRenderable = string | AxiStructuredOutput;
@@ -57,7 +58,7 @@ export function renderOutput(output: AxiRenderable): string {
     return output;
   }
 
-  return encode(output);
+  return encode(prepareOutput(output));
 }
 
 export function renderError(

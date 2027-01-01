@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.16](https://github.com/kunchenguid/axi/compare/axi-sdk-js-v0.1.15...axi-sdk-js-v0.1.16) (2026-12-31)
+
+
+### Features
+
+* **axi-sdk-js:** add helpers for field projection, truncation and list counts ([#330](https://github.com/kunchenguid/axi/issues/330)) ([7445ade](https://github.com/kunchenguid/axi/commit/7445adea5c15c6a0bd6576c2956312199644b7b6))
+
 ## [0.1.15](https://github.com/kunchenguid/axi/compare/axi-sdk-js-v0.1.14...axi-sdk-js-v0.1.15) (2026-12-25)
 
 

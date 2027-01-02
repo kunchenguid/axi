@@ -392,6 +392,27 @@ community:
     author: ardaatahan
     domain: Deployment / Vercel
     description: "Deploy and inspect Vercel deployments, projects, domains, DNS, environment variables, and teams through the official Vercel CLI, with explicit confirmation gates for production and infrastructure changes."
+    admission:
+      status: exception
+      reviewed_revision: c2bde2511f9c8e837a5e8f4ea4c90d8790ea67f5
+      reviewed_components:
+        - package.json
+        - bin/vercel-axi.js
+        - src/index.ts
+        - src/cli/args.ts
+        - src/commands/vercel.ts
+        - src/vercel/process.ts
+        - src/output/errors.ts
+        - src/output/logs.ts
+        - src/commands/home.ts
+        - skills/vercel-axi/SKILL.md
+      source_observations:
+        - "Revision c2bde25 declares version 0.2.0 in package.json (MIT license, Node >=22) and pins the official Vercel CLI at 69.12.0. npm ci, npm test (139 passed, against a mock CLI) and npm run skill:check passed."
+        - "src/commands/vercel.ts calls requireConfirm(), which throws UsageError without --confirm, for production deploys (--prod or --environment production, unless --dry), promote, rollback, domain add/remove, dns add/remove and env add/remove; an unnamed deploy is passed as preview. env list redacts value, secret and decryptedValue fields unless --show-secret-values is set. `deployment logs` sends its filters as one Vercel CLI 69 query and src/output/logs.ts renders the typed JSON Lines."
+        - "Changes since 81c88e3 that callers notice: a project's first deployment needs --prod --confirm; --filter, --target and --team are now --query, --environment and --scope; --expand is removed."
+        - "Observed: `domain add` and `dns remove` without --confirm exit 2 and name the change; an unknown command exits 2 and lists the valid ones; the no-argument view exits 0; `--version` prints the wrapper, Vercel CLI and AXI versions; `-v` and `-V` exit 2."
+        - "Not verified in this inspection: commands against a live Vercel account."
+      exception: "Principle 10: only `--version` is accepted; `-v` and `-V` are rejected with exit 2, and the output is not the bare version."
   - name: cloudflare-axi
     url: https://github.com/simkimsia/cloudflare-axi
     author: simkimsia

@@ -3561,7 +3561,7 @@ community:
     description: "Read and control an open Ableton Live set (transport, tracks, clips, MIDI notes, mixer, devices, browser, arrangement) through ableton-mcp's Remote Script, with TOON output and mixer, routing, and structural writes refused when the target changed since it was read."
     admission:
       status: exception
-      reviewed_revision: 0adb2a96d71d6d637927954eaf203aaff6c9f8fb
+      reviewed_revision: c5b75ac0c2be7791ac8654a9473d75c5d2bf5a65
       reviewed_components:
         - package.json
         - bin/ableton-axi.js
@@ -3570,14 +3570,20 @@ community:
         - src/output/errors.ts
         - src/output/toon.ts
         - src/output/shape.ts
+        - src/cli/args.ts
+        - src/commands/define.ts
+        - src/commands/live.ts
         - src/commands/home.ts
         - src/ableton/client.ts
+        - src/skill/content.ts
+        - remote-script/wiring.patch
         - skills/ableton-axi/SKILL.md
       source_observations:
-        - "Tag v0.1.0 resolves to commit 0adb2a96d71d6d637927954eaf203aaff6c9f8fb (MIT license, Node >=20, TypeScript, zero runtime dependencies, bin ableton-axi = bin/ableton-axi.js; private package installed from clone, not published to npm). Cloned at v0.1.0; npm ci, npm run typecheck, npm test (5 files, 36 passed), and npm run skill:check all passed."
-        - "Principles 1-6: bin/ableton-axi.js answers bare -v/-V/--version with 0.1.0 before importing dist/index.js (observed live). src/output/toon.ts and shape.ts emit TOON on stdout with 500-char cell previews (--full to expand) and validate --fields against actual columns. src/output/errors.ts and src/cli/router.ts emit structured TOON error/suggestion documents with exit code 2 for unknown commands/flags (observed live: bogus-cmd and transport play --bogus) and exit code 1 for Live unreachable/refused errors."
-        - "Principles 7-10: bare ableton-axi (src/commands/home.ts) connects to AbletonMCP TCP (127.0.0.1:9877, configurable via ABLETON_HOST/ABLETON_PORT) for a live session view and falls back cleanly to an offline TOON home view with exit 0 when Live is not running (observed live against port 59999). Guarded writes require --target-id from reads. skills/ableton-axi/SKILL.md documents all 56 commands and conventions."
-        - "Not verified: live TCP connection against Ableton Live 12 with AbletonMCP Remote Script 1.9.0, and live execution on Windows."
+        - "Tag v0.2.0 resolves to commit c5b75ac0c2be7791ac8654a9473d75c5d2bf5a65 (MIT license, Node >=20, TypeScript, zero runtime dependencies, bin ableton-axi = bin/ableton-axi.js; private package installed from clone, not published to npm). Cloned at v0.2.0 with Node 24; npm ci, npm run typecheck, npm test (5 files, 44 passed), npm run skill:check, and the Remote Script addition's unit tests (python3 -B -m unittest discover -s remote-script, 36 passed) all passed."
+        - "Principles 1-6: bin/ableton-axi.js answers bare -v/-V/--version with 0.2.0 before importing dist/index.js (observed). src/output/toon.ts and shape.ts emit TOON on stdout with 500-char cell previews (--full to expand) and validate --fields against actual columns. src/cli/args.ts, src/cli/router.ts and src/output/errors.ts emit structured TOON error/suggestion documents with exit code 2 for usage errors (observed: bogus-cmd, transport play --bogus, and track set-color with no arguments) and exit code 1 for Live unreachable (observed) or refused."
+        - "Principles 7-10: bare ableton-axi (src/commands/home.ts) connects to AbletonMCP TCP (127.0.0.1:9877, configurable via ABLETON_HOST/ABLETON_PORT) for a live session view and falls back to an offline TOON home view with exit 0 when Live is not running (observed against port 59999). skills/ableton-axi/SKILL.md documents all 61 commands and conventions."
+        - "v0.2.0 adds five commands to the 56 in v0.1.0: track set-color, clip set-color, device controls, device set and device press. They need the files in remote-script/ installed into ableton-mcp's Remote Script (wiring.patch registers them); when the script does not have a command, src/commands/define.ts suggests that install. The four writes among them pass --target-id (and --device-id or --clip-id) identities to the Remote Script."
+        - "Not verified in this inspection: live TCP connection against Ableton Live 12 with AbletonMCP Remote Script 1.9.0, the remote-script/ additions running inside Live, and live execution on Windows."
       exception: "Principle 7: there is no setup hooks command; agent discovery is provided via the on-demand skill (skills/ableton-axi/SKILL.md) only. The tool is not published to npm and is installed from a clone."
   - name: gemini-axi
     url: https://github.com/jgfurlan/gemini-axi

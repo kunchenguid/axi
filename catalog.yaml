@@ -357,6 +357,27 @@ community:
     author: ardaatahan
     domain: Design / Figma
     description: "Inspect Figma files, export nodes to PNG/SVG/PDF, and read styles, components, and comments - summarizes huge files instead of dumping raw JSON."
+    admission:
+      status: exception
+      reviewed_revision: 11fe999a7c4f56555711898b8feb8c5e1e5d3776
+      reviewed_components:
+        - package.json
+        - bin/figma-axi.js
+        - src/index.ts
+        - src/cli/args.ts
+        - src/cli/router.ts
+        - src/output/errors.ts
+        - src/commands/comments.ts
+        - src/commands/home.ts
+        - src/skill/content.ts
+        - scripts/prepare.mjs
+        - skills/figma-axi/SKILL.md
+      source_observations:
+        - "Revision 11fe999 declares version 0.1.1 in package.json (MIT license, Node >=20). npm ci, npm test (6 files, 71 passed) and npm run skill:check passed."
+        - "Changes since 6e69034, the revision first reviewed for the listing: src/commands/comments.ts adds an `offset` column to `comments --fields` (x,y from the node's top-left, or canvas x,y when the pin has no node); src/skill/content.ts runs the CLI as `npx -y --allow-git=root github:ardaatahan/figma-axi` instead of the bare npm name, which this project does not publish; scripts/prepare.mjs builds dist/ on a Git install."
+        - "Observed without a token: the no-argument view exits 0 and says how to set FIGMA_TOKEN; `file <key>` exits 1 with a structured error and suggestion; an unknown flag or command exits 2 and lists the valid ones; `--version` prints `figma-axi: 0.1.1`; `-v` and `-V` exit 2."
+        - "Not verified in this inspection: calls to the live Figma API."
+      exception: "Principle 10: only `--version` is accepted; `-v` and `-V` are rejected with exit 2, and the output is not the bare version."
   - name: trello-axi
     url: https://github.com/enzodevs/trello-axi
     author: enzodevs
